@@ -10,7 +10,7 @@ project:
     2003). This project proves this theorem, and shows that five is attained by the system
     x^5/y + 1.392 y = 1, y^5/x + 1.392 x = 1. The proof follows a new, elementary route: after
     solving the first equation, the second becomes
-    gamma_1 t^alpha_1 (1-t)^beta_1 + gamma_2 t^alpha_2 (1-t)^beta_2 = 1 on (0,1); comparing the two terms of g' by a logarithm leads to one
+    gamma_1 t^alpha_1 (1-t)^beta_1 + gamma_2 t^alpha_2 (1-t)^beta_2 = 1 on (0,1); comparing the two terms of the derivative by a logarithm leads to one
     cubic polynomial, and only its signs at a few points are used. The development determines
     the maximal number of solutions for every sign pattern of the exponents; the advertised
     statements include the general bound five for this one-variable equation and the new
@@ -25,7 +25,7 @@ project:
 
 classification:
   arxiv: ["math.AG", "math.CA"]
-  msc2020: ["14P10", "26C10", "12D10"]
+  msc2020: ["14P10", "26C10", "12D10", "68V20"]
 
 sources:
   - title: "Counting real connected components of trinomial curve intersections and m-nomial hypersurfaces"
@@ -55,7 +55,7 @@ sources:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus (Anthropic)", "Claude Fable (Anthropic)"]
+      models: ["Claude Opus 5.5", "Claude Fable 5.2", "earlier Claude Opus models"]
       framework: "Claude Code"
       tool_setup: "Lean 4 and Mathlib, local builds; the authors directed the work"   # TODO: confirm wording
   notes: >-

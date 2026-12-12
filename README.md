@@ -109,7 +109,8 @@ upper bound for a system of fewnomials.
 ## How this was made
 
 The Lean code was written with the AI assistant Claude (Anthropic), used through Claude Code,
-under the direction of the authors; see the section "Use of AI" of the paper. The proofs are
+under the direction of the authors; see Section 8 and the declaration on generative AI in the
+paper. The proofs are
 checked by Lean independently of how they were produced.
 
 ## Licence

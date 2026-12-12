@@ -1,0 +1,60 @@
+module
+
+public import Mathlib
+
+public section
+
+/-!
+# Two trinomials: the statements
+
+This file contains only statements, each followed by `sorry`; the proofs are in `Solution.lean`
+and in the directory `TwoTrinomials/`. It uses nothing but Mathlib, so a reader can check here
+exactly what is claimed. Notation: `x ^ a` with `x : ℝ` and `a : ℝ` is the real power
+`Real.rpow`, defined for `x > 0` by `exp (a * log x)`; `s.encard` is the number of elements of a
+set `s` (a natural number or `⊤`); `z.1`, `z.2` are the coordinates of `z : ℝ × ℝ`.
+-/
+
+namespace TwoTrinomials
+
+/-- **Two trinomials (Li, Rojas, Wang).** Two trinomial equations
+`k₀ x^{a₀} y^{b₀} + k₁ x^{a₁} y^{b₁} + k₂ x^{a₂} y^{b₂} = 0` and
+`l₀ x^{p₀} y^{q₀} + l₁ x^{p₁} y^{q₁} + l₂ x^{p₂} y^{q₂} = 0`
+with nonzero real coefficients and real exponents have at most five common solutions with
+`x > 0` and `y > 0`, if they have only finitely many. -/
+theorem two_trinomials (k a b l p q : Fin 3 → ℝ) (hk : ∀ i, k i ≠ 0) (hl : ∀ i, l i ≠ 0)
+    (hfin : {z : ℝ × ℝ | 0 < z.1 ∧ 0 < z.2 ∧ ∑ i, k i * z.1 ^ a i * z.2 ^ b i = 0 ∧
+      ∑ i, l i * z.1 ^ p i * z.2 ^ q i = 0}.Finite) :
+    {z : ℝ × ℝ | 0 < z.1 ∧ 0 < z.2 ∧ ∑ i, k i * z.1 ^ a i * z.2 ^ b i = 0 ∧
+      ∑ i, l i * z.1 ^ p i * z.2 ^ q i = 0}.encard ≤ 5 := by
+  sorry
+
+/-- **The bound five is attained.** The system `x⁵/y + a y = 1`, `y⁵/x + a x = 1` with
+`a = 1.392` has exactly five positive solutions. -/
+theorem five_solutions :
+    {z : ℝ × ℝ | 0 < z.1 ∧ 0 < z.2 ∧
+      z.1 ^ (5 : ℝ) * z.2 ^ (-1 : ℝ) + 174 / 125 * z.2 = 1 ∧
+      z.2 ^ (5 : ℝ) * z.1 ^ (-1 : ℝ) + 174 / 125 * z.1 = 1}.encard = 5 := by
+  sorry
+
+/-- **When five solutions are impossible (row (g) of the table).** After solving the first
+trinomial, the second becomes `γ₁ λ^{α₁} (1-λ)^{β₁} + γ₂ λ^{α₂} (1-λ)^{β₂} = 1` on `(0,1)`.
+If the first term has an interior maximum (`α₁, β₁ > 0`), the second is increasing
+(`α₂ > 0 > β₂`), and the exponents of the second have the smaller or equal sum
+(`α₂ + β₂ ≤ α₁ + β₁`), then there are at most three solutions. -/
+theorem hump_increasing_three (α₁ β₁ α₂ β₂ γ₁ γ₂ : ℝ) (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁)
+    (hα₂ : 0 < α₂) (hβ₂ : β₂ < 0) (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂)
+    (hσ : α₂ + β₂ ≤ α₁ + β₁) :
+    {t : ℝ | 0 < t ∧ t < 1 ∧
+      γ₁ * t ^ α₁ * (1 - t) ^ β₁ + γ₂ * t ^ α₂ * (1 - t) ^ β₂ = 1}.encard ≤ 3 := by
+  sorry
+
+/-- **At most five solutions for every sign pattern.** For all real exponents and positive
+coefficients, the equation `γ₁ λ^{α₁} (1-λ)^{β₁} + γ₂ λ^{α₂} (1-λ)^{β₂} = 1` has at most five
+solutions in `(0,1)`, unless it holds for every `λ` in `(0,1)`. -/
+theorem at_most_five (α₁ β₁ α₂ β₂ γ₁ γ₂ : ℝ) (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂)
+    (h : ∃ t, 0 < t ∧ t < 1 ∧ γ₁ * t ^ α₁ * (1 - t) ^ β₁ + γ₂ * t ^ α₂ * (1 - t) ^ β₂ ≠ 1) :
+    {t : ℝ | 0 < t ∧ t < 1 ∧
+      γ₁ * t ^ α₁ * (1 - t) ^ β₁ + γ₂ * t ^ α₂ * (1 - t) ^ β₂ = 1}.encard ≤ 5 := by
+  sorry
+
+end TwoTrinomials

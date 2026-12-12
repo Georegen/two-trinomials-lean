@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.  TODO before submission: check every field marked TODO.
+version: "v0.4"
+
+project:
+  name: "Two trinomials: at most five positive solutions, with exact bounds for every sign pattern"
+  description: >-
+    Two trinomial equations in two variables with nonzero real coefficients and real exponents
+    have at most five common positive solutions, if they have finitely many (Li, Rojas, Wang
+    2003). This project proves this theorem, and shows that five is attained by the system
+    x^5/y + 1.392 y = 1, y^5/x + 1.392 x = 1. The proof follows a new, elementary route: after
+    solving the first equation, the second becomes
+    gamma_1 t^alpha_1 (1-t)^beta_1 + gamma_2 t^alpha_2 (1-t)^beta_2 = 1 on (0,1); comparing the two terms of g' by a logarithm leads to one
+    cubic polynomial, and only its signs at a few points are used. The development determines
+    the maximal number of solutions for every sign pattern of the exponents; the advertised
+    statements include the general bound five for this one-variable equation and the new
+    sharper condition that five solutions require alpha_2 + beta_2 > alpha_1 + beta_1 when the
+    first term has an interior maximum and the second is increasing.
+  authors:
+    - "Stefan Müller"
+    - "Georg Regensburger"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Georg Regensburger"   # TODO: confirm
+
+classification:
+  arxiv: ["math.AG", "math.CA"]
+  msc2020: ["14P10", "26C10", "12D10"]
+
+sources:
+  - title: "Counting real connected components of trinomial curve intersections and m-nomial hypersurfaces"
+    relationship: independently-proves
+    type: paper
+    authors: ["T.-Y. Li", "J. M. Rojas", "X. Wang"]
+    id: "arXiv:math/0212178"
+    location: "https://arxiv.org/abs/math/0212178"
+    note: >-
+      Discrete Comput. Geom. 30 (2003), 379-414. The theorem two_trinomials is their bound five
+      (they bound isolated solutions; here: finitely many solutions). Our proof is different
+      and does not use their lemmas; the reduction to one variable is theirs.
+  - title: "Revisiting and formalizing two trinomials: exact bounds for every sign pattern of the exponents"
+    relationship: formalizes
+    type: paper
+    authors: ["S. Müller", "G. Regensburger"]
+    id: "TODO: arXiv id of the paper"
+    note: "The accompanying paper; every theorem of it is formalized here."
+  - title: "Parametrized systems of generalized polynomial equations: first applications to fewnomials"
+    relationship: background
+    type: paper
+    authors: ["S. Müller", "G. Regensburger"]
+    id: "arXiv:2304.05273"
+    location: "https://arxiv.org/abs/2304.05273"
+    note: "Notation (sign-characteristic functions) and the system x^5/y + a y = 1, y^5/x + b x = 1."
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus (Anthropic)", "Claude Fable (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4 and Mathlib, local builds; the authors directed the work"   # TODO: confirm wording
+  notes: >-
+    The Lean code was written with the AI assistant Claude in Claude Code, directed by the
+    authors; every file is checked by Lean. TODO: describe the human review done.
+
+review:
+  status: "TODO: e.g. self-assessed by the authors"
+
+status:
+  scope: >-
+    Formalized: the reduction from two trinomial equations to the one-variable equation, the
+    exact bounds for every sign pattern of the exponents (including zero exponents and the
+    case where the equation holds identically), an example attaining every bound, the
+    dependent case, the bound five for two arbitrary trinomial equations with finitely many
+    positive solutions, and a system with exactly five positive solutions. Not formalized:
+    the remark that in the infinite cases no solution is isolated (so the bound also holds for
+    isolated solutions, as stated by Li, Rojas and Wang), and the symmetry obtained by solving
+    the second trinomial first.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TwoTrinomials.two_trinomials",
+    "TwoTrinomials.five_solutions",
+    "TwoTrinomials.hump_increasing_three",
+    "TwoTrinomials.at_most_five"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

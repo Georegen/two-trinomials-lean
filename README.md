@@ -1,0 +1,117 @@
+# Two trinomials: a formal proof
+
+This repository accompanies the paper
+
+> S. Müller, G. Regensburger, *Revisiting and formalizing two trinomials: exact bounds for every
+> sign pattern of the exponents* (arXiv: TODO).
+
+It contains a complete, computer-checked proof of the paper's results in the proof assistant
+[Lean 4](https://lean-lang.org) with the mathematics library
+[Mathlib](https://github.com/leanprover-community/mathlib4).
+
+## What is proved
+
+1. **Two trinomials have at most five positive solutions** (Li, Rojas and Wang, 2003). Two
+   equations `k₀ x^{a₀} y^{b₀} + k₁ x^{a₁} y^{b₁} + k₂ x^{a₂} y^{b₂} = 0` and
+   `l₀ x^{p₀} y^{q₀} + l₁ x^{p₁} y^{q₁} + l₂ x^{p₂} y^{q₂} = 0`, with nonzero real coefficients and
+   real exponents, have at most five common solutions with `x, y > 0`, if they have finitely many.
+2. **Five is attained**: `x⁵/y + 1.392 y = 1`, `y⁵/x + 1.392 x = 1` has exactly five positive
+   solutions.
+3. **Exact bounds for every sign pattern.** After solving the first equation, the second becomes
+   `γ₁ t^{α₁}(1−t)^{β₁} + γ₂ t^{α₂}(1−t)^{β₂} = 1` on `0 < t < 1`. Its maximal number of solutions
+   is determined for every combination of signs of `α₁, β₁, α₂, β₂` (Theorem 1 of the paper,
+   `SignChar.table`), including zero exponents (Theorem 3, `SignChar.table_all`), and every bound
+   is attained (Theorem 2, `SignChar.table_attained`). For instance, if the first term has an
+   interior maximum and the second is increasing, five solutions require
+   `α₂ + β₂ > α₁ + β₁`; otherwise there are at most three.
+
+## How to read the Lean statements without knowing Lean
+
+The file [`Challenge.lean`](Challenge.lean) contains only the four headline statements, written
+with Mathlib notions alone. A statement such as
+
+```lean
+theorem two_trinomials (k a b l p q : Fin 3 → ℝ) (hk : ∀ i, k i ≠ 0) (hl : ∀ i, l i ≠ 0)
+    (hfin : {z : ℝ × ℝ | 0 < z.1 ∧ 0 < z.2 ∧ ∑ i, k i * z.1 ^ a i * z.2 ^ b i = 0 ∧
+      ∑ i, l i * z.1 ^ p i * z.2 ^ q i = 0}.Finite) :
+    {z : ℝ × ℝ | ...the same set...}.encard ≤ 5
+```
+
+reads: *for all real numbers `k i, a i, b i, l i, p i, q i` (`i = 0, 1, 2`) with all `k i ≠ 0` and
+all `l i ≠ 0`, if the set of pairs `z = (x, y)` with `x > 0`, `y > 0` solving both equations is
+finite, then it has at most five elements.* Here `Fin 3 → ℝ` is a triple of real numbers, `∑ i`
+is the sum over `i = 0, 1, 2`, `x ^ a` with real `a` is the real power `exp(a log x)`, and
+`encard` is the number of elements of a set. In `Challenge.lean` every statement is followed by
+`sorry` (an unproved placeholder); the same statements are proved in
+[`Solution.lean`](Solution.lean) using the files in `TwoTrinomials/`. Lean accepts a proof only
+if every step follows from the axioms; `#print axioms` shows that only the three standard axioms
+of Lean's logic are used (`propext`, `Classical.choice`, `Quot.sound`).
+
+## The files
+
+| File | Contents | Paper |
+|---|---|---|
+| `TwoTrinomials/Method.lean` | `s`, `f`, `ℓ`, the log-ratio `φ` and the cubic `N`; the method; rows (a), (b), (c), (d) with `δ ≥ 0`, (f) | Sections 2–4 |
+| `TwoTrinomials/Cubic.lean` | the cubic rule; rows (d) with `δ < 0`, (e), (g); the computable bound; `table` (Theorem 1) | Sections 3–4 |
+| `TwoTrinomials/ZeroExponents.lean` | zero exponents; when `f` vanishes identically; `table_all` (Theorem 3) | Section 5 |
+| `TwoTrinomials/Examples.lean` | certified examples for every bound; `table_attained` (Theorem 2) | Section 7 |
+| `TwoTrinomials/System.lean` | the reduction from two trinomials; the dependent case; `two_trinomials_general` (Theorem 4); the system with five solutions | Sections 2, 6 |
+| `Challenge.lean`, `Solution.lean`, `comparator.json` | the headline statements and their proofs, in the format of the [Palomar](https://github.com/PalomarRegistry) registry | |
+
+The variable `λ` of the paper is called `x` or `t` in Lean, because `λ` is a reserved word there.
+
+### Paper and Lean names
+
+| In the paper | In Lean |
+|---|---|
+| `s_{α,β}`, `f`, `ℓ_i`, `N`, `Z(g) ≤ n` | `s`, `f`, `ℓ`, `N`, `ZerosLE g n` |
+| `λ(1−λ) f′ = γ₁ s₁ ℓ₁ + γ₂ s₂ ℓ₂` | `hasDerivAt_f` |
+| Step 1, the mixed set | `crit_ℓ₁`, `crit_ℓ₂`, `mixed_of_crit` |
+| Step 2, `φ = log(γ₂/γ₁)` at critical points | `φ_eq_of_crit` |
+| Step 3, formula for `φ′` | `hasDerivAt_φ`, `φ'_eq_N` |
+| values of `N` at `0`, `1` and the turning points | `N_zero`, `N_one`, `N_of_ℓ₁_eq_zero` |
+| expansion of `N` | `N_cubic` |
+| Lemma 1 (monotone log-ratio), Lemma 2 (concave log-ratio) | `φ'_neg`, `φ'_pos`, `φ'_anti` |
+| `Z(f) ≤ 1 + Z(f′)` (Rolle) | `ZerosLE.f_of_crit` |
+| sign rule, concave rule, cubic rule | `sign_rule_neg`, `concave_rule`, `exists_N_zero` |
+| the cubic sign fact | `cubic_eq_of_three_zeros`, `cubic_three_zeros_contra` |
+| Proposition "a computable bound" | `zerosLE_of_mixed_empty`, `zerosLE_of_mixed_one`, `zerosLE_of_mixed_two` |
+| Theorem 1 (the table) | `table`; rows: `zerosLE_both_increasing`, …, `zerosLE_hump_increasing_three` |
+| Theorem 2 (sharpness) | `table_attained`; `example_a`, …, `example_paper_five` |
+| Theorem 3 (zero exponents) | `table_all`, `f_vanishes_iff`, `zerosLE_hump_monotone_zero`, `example_g4_zero` |
+| the reduction from two trinomials | `first_sol`, `eq_sol`, `term_sol`, `reduction` |
+| Theorem 4 | `two_trinomials_general`, `two_trinomials`, `sol_le_four_dep` |
+| the system with five solutions | `paper_system_five`, `paper_system_exactly_five` |
+| sign changes give zeros; rational bounds for `x^{p/q}` | `zerosGE_of_signs`; `rpow_ge_of_pow`, `rpow_le_of_pow` |
+
+## Building
+
+Install Lean with [elan](https://github.com/leanprover/elan), then
+
+```
+lake exe cache get   # downloads the compiled Mathlib
+lake build
+```
+
+The toolchain is `leanprover/lean4:v4.36.0` with Mathlib at tag `v4.36.0`.
+
+## Scope and relation to other work
+
+Li, Rojas and Wang state the bound five for *isolated* positive solutions; here it is proved
+under the assumption that there are only finitely many. The two agree: the paper shows that in
+the infinite cases no solution is isolated, but this remark is not formalized. One-variable
+Descartes' rule of signs is in Mathlib (`Mathlib/Algebra/Polynomial/RuleOfSigns.lean`); Besevic
+gave a Lean proof of the lower bound `3t − 4` for a trinomial and a `t`-nomial
+([repository](https://github.com/ivan-fr/fewnomial-lower-bound-3t-minus-4)), which is
+independent of this work. To our knowledge, the bound five here is the first formally verified
+upper bound for a system of fewnomials.
+
+## How this was made
+
+The Lean code was written with the AI assistant Claude (Anthropic), used through Claude Code,
+under the direction of the authors; see the section "Use of AI" of the paper. The proofs are
+checked by Lean independently of how they were produced.
+
+## Licence
+
+Apache License 2.0, see [`LICENSE`](LICENSE).

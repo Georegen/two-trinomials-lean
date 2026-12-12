@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# formalization.yaml v0.4.  TODO before submission: check every field marked TODO.
+# formalization.yaml v0.4.
 version: "v0.4"
 
 project:
@@ -21,7 +21,7 @@ project:
     - "Georg Regensburger"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "Georg Regensburger"   # TODO: confirm
+    - "Georg Regensburger"
 
 classification:
   arxiv: ["math.AG", "math.CA"]
@@ -42,8 +42,7 @@ sources:
     relationship: formalizes
     type: paper
     authors: ["S. Müller", "G. Regensburger"]
-    id: "TODO: arXiv id of the paper"
-    note: "The accompanying paper; every theorem of it is formalized here."
+    note: "The accompanying paper (preprint in preparation); every theorem of it is formalized here."
   - title: "Parametrized systems of generalized polynomial equations: first applications to fewnomials"
     relationship: background
     type: paper
@@ -57,13 +56,15 @@ automation:
     - method: agent
       models: ["Claude Opus 5.5", "Claude Fable 5.2", "earlier Claude Opus models"]
       framework: "Claude Code"
-      tool_setup: "Lean 4 and Mathlib, local builds; the authors directed the work"   # TODO: confirm wording
+      tool_setup: "Lean 4 and Mathlib, local builds; the authors directed the work"
   notes: >-
     The Lean code was written with the AI assistant Claude in Claude Code, directed by the
-    authors; every file is checked by Lean. TODO: describe the human review done.
+    authors; every file is checked by Lean. The authors checked that the four statements in
+    Challenge.lean match the theorems of the paper, and an independent AI review (Claude Fable)
+    compared all statements and definitions with the paper.
 
 review:
-  status: "TODO: e.g. self-assessed by the authors"
+  status: "self-assessed"
 
 status:
   scope: >-

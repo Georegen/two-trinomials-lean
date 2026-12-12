@@ -9,7 +9,7 @@ public import Mathlib
 
 This file and the four files below formalize the paper "Revisiting and formalizing two
 trinomials: exact bounds for every sign pattern of the exponents"
-(arXiv: TODO).  The notation follows the paper, except that the
+(preprint in preparation).  The notation follows the paper, except that the
 variable is called `x` (the paper writes `λ`, which is reserved in Lean).
 
 * `s α β x = x^α (1-x)^β` is a *sign-characteristic function* on `(0,1)`.  It is a *hump* if

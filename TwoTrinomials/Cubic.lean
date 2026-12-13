@@ -20,6 +20,8 @@ proof uses the **cubic rule**: the number of critical points of `f` on an interv
   (three zeros if `σ₂ ≤ σ₁`, i.e. `α₂ + β₂ ≤ α₁ + β₁`), and the mirror statements
   for a decreasing term.  They are proved for monotone terms with possibly one zero exponent
   (`IncreasingW`, `DecreasingW`); the statements for nonzero exponents follow in one line.
+  The second condition for the bound three, `β₁ ≥ 1` (Proposition 5(a) of the paper), is in
+  `FiniteSlope.lean`.
 * `zerosLE_of_mixed_empty`, `_one`, `_two`: Proposition "a computable bound" of the paper.
 * `table`: Theorem 1 of the paper, one implication per row.
 -/

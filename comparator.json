@@ -5,6 +5,7 @@
     "TwoTrinomials.two_trinomials",
     "TwoTrinomials.five_solutions",
     "TwoTrinomials.hump_increasing_three",
+    "TwoTrinomials.hump_increasing_three_of_finite_slope",
     "TwoTrinomials.at_most_five"
   ],
   "definition_names": [],

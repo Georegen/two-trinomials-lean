@@ -48,6 +48,17 @@ theorem hump_increasing_three (α₁ β₁ α₂ β₂ γ₁ γ₂ : ℝ) (hα�
       γ₁ * t ^ α₁ * (1 - t) ^ β₁ + γ₂ * t ^ α₂ * (1 - t) ^ β₂ = 1}.encard ≤ 3 := by
   sorry
 
+/-- **When five solutions are impossible (Proposition 5(a)).** In the setting of
+`hump_increasing_three`, if the first term has an interior maximum and vanishes at `λ = 1` at
+least linearly (`β₁ ≥ 1`), and the second is increasing (`α₂ > 0 > β₂`), then there are at most
+three solutions, whatever the sums of the exponents. -/
+theorem hump_increasing_three_of_finite_slope (α₁ β₁ α₂ β₂ γ₁ γ₂ : ℝ) (hα₁ : 0 < α₁)
+    (hβ₁ : 0 < β₁) (hα₂ : 0 < α₂) (hβ₂ : β₂ < 0) (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂)
+    (hβ : 1 ≤ β₁) :
+    {t : ℝ | 0 < t ∧ t < 1 ∧
+      γ₁ * t ^ α₁ * (1 - t) ^ β₁ + γ₂ * t ^ α₂ * (1 - t) ^ β₂ = 1}.encard ≤ 3 := by
+  sorry
+
 /-- **At most five solutions for every sign pattern.** For all real exponents and positive
 coefficients, the equation `γ₁ λ^{α₁} (1-λ)^{β₁} + γ₂ λ^{α₂} (1-λ)^{β₂} = 1` has at most five
 solutions in `(0,1)`, unless it holds for every `λ` in `(0,1)`. -/

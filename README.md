@@ -5,7 +5,8 @@ This repository accompanies the paper
 > S. Müller, G. Regensburger, *Two trinomials revisited: exact bounds for every sign pattern
 > of the exponents, formally verified* (preprint in preparation).
 
-It contains a complete, computer-checked proof of the paper's results in the proof assistant
+It contains a computer-checked proof of the paper's theorems and of Propositions 5(a) and 6,
+in the proof assistant
 [Lean 4](https://lean-lang.org) with the mathematics library
 [Mathlib](https://github.com/leanprover-community/mathlib4).
 
@@ -24,10 +25,15 @@ It contains a complete, computer-checked proof of the paper's results in the pro
    is attained (Theorem 2, `SignChar.table_attained`). For instance, if the first term has an
    interior maximum and the second is increasing, five solutions require
    `α₂ + β₂ > α₁ + β₁`; otherwise there are at most three.
+4. **Five solutions need infinite slope** (Proposition 5(a) of the paper). If the first term
+   has an interior maximum and vanishes at `t = 1` at least linearly (`β₁ ≥ 1`), and the second
+   is increasing, there are at most three solutions, whatever the sums of the exponents
+   (headline statement `TwoTrinomials.hump_increasing_three_of_finite_slope`; the full
+   Proposition 5(a), with the alternative `σ₂ ≤ σ₁`, is `SignChar.prop_five_a`).
 
 ## How to read the Lean statements without knowing Lean
 
-The file [`Challenge.lean`](Challenge.lean) contains only the four headline statements, written
+The file [`Challenge.lean`](Challenge.lean) contains only the five headline statements, written
 with Mathlib notions alone. A statement such as
 
 ```lean
@@ -53,6 +59,7 @@ of Lean's logic are used (`propext`, `Classical.choice`, `Quot.sound`).
 |---|---|---|
 | `TwoTrinomials/Method.lean` | `s`, `f`, `ℓ`, the log-ratio `φ` and the cubic `N`; the method; rows (a), (b), (c), (d) with `δ ≥ 0`, (f) | Sections 2–4 |
 | `TwoTrinomials/Cubic.lean` | the cubic rule; rows (d) with `δ < 0`, (e), (g); the computable bound; `table` (Theorem 1) | Sections 3–4 |
+| `TwoTrinomials/FiniteSlope.lean` | Proposition 5(a): the bound three for a hump with `β₁ ≥ 1` plus an increasing term; `prop_five_a` | Section 8 |
 | `TwoTrinomials/ZeroExponents.lean` | zero exponents; when `f` vanishes identically; `table_all` (Theorem 3) | Section 5 |
 | `TwoTrinomials/Examples.lean` | certified examples for every bound; `table_attained` (Theorem 2) | Section 7 |
 | `TwoTrinomials/System.lean` | the reduction from two trinomials; the dependent case; `two_trinomials_general` (Theorem 4); the system with five solutions | Sections 2, 6 |
@@ -77,6 +84,8 @@ The variable `λ` of the paper is called `x` or `t` in Lean, because `λ` is a r
 | the cubic sign fact | `cubic_eq_of_three_zeros`, `cubic_three_zeros_contra` |
 | Proposition "a computable bound" | `zerosLE_of_mixed_empty`, `zerosLE_of_mixed_one`, `zerosLE_of_mixed_two` |
 | Theorem 1 (the table) | `table`; rows: `zerosLE_both_increasing`, …, `zerosLE_hump_increasing_three` |
+| Proposition 5(a) | `prop_five_a`; `zerosLE_hump_increasing_three_finite_slope`, `zerosLE_hump_decreasing_three_finite_slope` |
+| proof of Proposition 5(a): `(1−λ)φ′ = ψ₀(u) + D(u)`, `u = (1−λ)/λ` | `ψ₀`, `D`, `one_sub_mul_φ'`, `D_neg`, `D_mono`, `ψ₀_lt`, `φ'_zeros_finite_slope` |
 | Theorem 2 (sharpness) | `table_attained`; `example_a`, …, `example_paper_five` |
 | Theorem 3 (zero exponents) | `table_all`, `f_vanishes_iff`, `zerosLE_hump_monotone_zero`, `example_g4_zero` |
 | the reduction from two trinomials | `first_sol`, `eq_sol`, `term_sol`, `reduction` |
@@ -97,6 +106,9 @@ The toolchain is `leanprover/lean4:v4.36.0` with Mathlib at tag `v4.36.0`.
 
 ## Scope and relation to other work
 
+Proposition 5(b) and (c) of the paper (when five solutions occur, and that they do occur for
+`β₁ < 1`) are not formalized; their proofs use limits and continuity of inverse branches.
+
 Li, Rojas and Wang state the bound five for *isolated* positive solutions; here it is proved
 under the assumption that there are only finitely many. The two agree: the paper shows that in
 the infinite cases no solution is isolated, but this remark is not formalized. One-variable
@@ -109,7 +121,7 @@ upper bound for a system of fewnomials.
 ## How this was made
 
 The Lean code was written with the AI assistant Claude (Anthropic), used through Claude Code,
-under the direction of the authors; see Section 8 and the declaration on generative AI in the
+under the direction of the authors; see Section 9 and the declaration on generative AI in the
 paper. The proofs are
 checked by Lean independently of how they were produced.
 

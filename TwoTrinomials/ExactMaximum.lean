@@ -5,12 +5,12 @@ public import TwoTrinomials.Examples
 @[expose] public section
 
 /-!
-# Towards the exact maximum (Theorem 7) and Proposition 5(b)
+# Towards the exact maximum (Theorem A) and Proposition 5(b)
 
-Theorem 7 of the paper says that for nonzero exponents, if `ℓ₁` and `ℓ₂` have no common zero,
+Theorem A of the paper says that for nonzero exponents, if `ℓ₁` and `ℓ₂` have no common zero,
 `max_{γ₁,γ₂>0} Z(f) = 1 + k + r`, where `k ≤ 2` is the number of intervals of the mixed set and `r`
 the number of **sign changes** of the cubic `N` in the mixed set.  This file proves the upper
-bound of Theorem 7, the necessity part of Proposition 5(b), and building blocks for the
+bound of Theorem A, the necessity part of Proposition 5(b), and building blocks for the
 attainment part.
 
 **Idea.** On an interval of the mixed set, `ℓ₁ ℓ₂ < 0`, so `φ' = N/(λ(1-λ) ℓ₁ ℓ₂)` has the sign
@@ -21,7 +21,7 @@ critical point, and `r` sign changes give at most `r + 1` critical points per in
 
 * **Proposition 5(b), necessity** (`prop_five_b_necessity`): for a hump plus an increasing term,
   five zeros of `f` force `σ₂ > σ₁` and three distinct zeros of `N` in `(λ₁*, 1)`.
-* **Theorem 7, upper bound**: `N_eq_zero_of_crit_of_no_sign_change` (the key step),
+* **Theorem A, upper bound**: `N_eq_zero_of_crit_of_no_sign_change` (the key step),
   `crit_zerosInLE_one_of_no_sign_change` (no sign change: at most one critical point),
   `crit_zerosInLE_of_sign_changes` (`r` sign changes: at most `r + 1`), and
   `zerosLE_of_mixed_one_sign_changes`, `zerosLE_of_mixed_two_sign_changes`
@@ -38,8 +38,8 @@ critical point, and `r` sign changes give at most `r + 1` critical points per in
   `tendsto_φ_hump_increasing`: `φ → -∞` at both ends of `(λ₁*, 1)` for a hump plus an
   increasing term.
 
-The attainment part of Theorem 7 and the sufficiency part of Proposition 5(b) are not
-formalized.
+The tools for the attainment part of Theorem A, and its first cases, are in
+`TwoTrinomials/Attainment.lean`; the sufficiency part of Proposition 5(b) is not formalized.
 -/
 
 open Real Set Filter Topology
@@ -102,7 +102,7 @@ theorem prop_five_b_necessity (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁) (hα₂ 
   obtain ⟨w₃, a3, b3, z3⟩ := exists_N_zero hγ₁ hγ₂ p2 h23 q3 L2.1 L2.2 c2 c3
   exact ⟨w₁, w₂, w₃, lt0.trans a1, b1.trans a2, b2.trans a3, b3.trans q3, z1, z2, z3⟩
 
-/-! ## The upper bound of Theorem 7: sign changes instead of zeros -/
+/-! ## The upper bound of Theorem A: sign changes instead of zeros -/
 
 /-- A cubic `N` with four distinct zeros vanishes everywhere. -/
 theorem N_eq_zero_of_four_zeros {w₁ w₂ w₃ w₄ : ℝ} (h12 : w₁ < w₂) (h23 : w₂ < w₃) (h34 : w₃ < w₄)
@@ -237,7 +237,7 @@ theorem exists_piece {r : ℕ} (t : Fin (r + 2) → ℝ) {x : ℝ} (h0 : t 0 < x
   rw [← hi] at this
   exact absurd this (not_le.mpr Fin.castSucc_lt_succ)
 
-/-- **The upper bound of Theorem 7 on one interval of the mixed set.** If `N` (not the zero
+/-- **The upper bound of Theorem A on one interval of the mixed set.** If `N` (not the zero
 polynomial) has at most `r` sign changes in `(a,b)`, in the sense that `(a,b)` is cut by points
 `a = t₀ < t₁ < ⋯ < t_{r+1} = b` into pieces on each of which `N` does not change sign, then
 `f'` has at most `r + 1` zeros in `(a,b)`.  This refines `crit_zerosInLE`, where `r` counts
@@ -278,7 +278,7 @@ theorem crit_zerosInLE_of_sign_changes (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂)
 
 /-- For nonzero exponents, `N` is the zero polynomial only if the two terms have the same
 exponents, and then the mixed set is empty.  So `N` is not the zero polynomial if the mixed set
-is not empty (first step of the proof of Theorem 7). -/
+is not empty (first step of the proof of Theorem A). -/
 theorem exists_N_ne_zero (hα₁ : α₁ ≠ 0) (hβ₁ : β₁ ≠ 0) (hα₂ : α₂ ≠ 0) (hβ₂ : β₂ ≠ 0) {y : ℝ}
     (hy : ℓ α₁ β₁ y * ℓ α₂ β₂ y < 0) : ∃ x, N α₁ β₁ α₂ β₂ x ≠ 0 := by
   by_contra hc
@@ -341,7 +341,7 @@ theorem zerosLE_of_mixed_two_crit (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂) {a�
       _ ≤ m₁ + m₂ := add_le_add e₁ e₂
   exact hcrit.f_of_crit
 
-/-- **Theorem 7, upper bound, mixed set one interval `(a,b)`**: if `N` has at most `r` sign
+/-- **Theorem A, upper bound, mixed set one interval `(a,b)`**: if `N` has at most `r` sign
 changes in `(a,b)` (cut points `a = t₀ < ⋯ < t_{r+1} = b`, no sign change on each piece), then
 `Z(f) ≤ 1 + 1 + r`.  All four exponents are nonzero, as in the paper. -/
 theorem zerosLE_of_mixed_one_sign_changes (hα₁ : α₁ ≠ 0) (hβ₁ : β₁ ≠ 0) (hα₂ : α₂ ≠ 0)
@@ -360,7 +360,7 @@ theorem zerosLE_of_mixed_one_sign_changes (hα₁ : α₁ ≠ 0) (hβ₁ : β₁
     (crit_zerosInLE_of_sign_changes hγ₁ hγ₂ ha hb hm hNz t ht0 ht1 hN)
   rwa [show r + 1 + 1 = 1 + 1 + r by ring] at this
 
-/-- **Theorem 7, upper bound, mixed set two intervals**: with `r₁`, `r₂` sign changes of `N` in
+/-- **Theorem A, upper bound, mixed set two intervals**: with `r₁`, `r₂` sign changes of `N` in
 the two intervals, `Z(f) ≤ 1 + 2 + (r₁ + r₂)`. -/
 theorem zerosLE_of_mixed_two_sign_changes (hα₁ : α₁ ≠ 0) (hβ₁ : β₁ ≠ 0) (hα₂ : α₂ ≠ 0)
     (hβ₂ : β₂ ≠ 0) (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂) {a₁ b₁ a₂ b₂ : ℝ} (ha₁ : 0 ≤ a₁)
@@ -406,7 +406,7 @@ theorem exp_φ {x : ℝ} (h0 : 0 < x) (h1 : x < 1) (hl₁ : ℓ α₁ β₁ x �
   field_simp
 
 /-- **The identity `λ(1-λ) F_c' = s₂ ℓ₂ (e^c - e^φ)` on the mixed set** (proofs of
-Proposition 5(b) and Theorem 7).  Here `crit 1 (e^c) = λ(1-λ) F_c'` with `F_c = s₁ + e^c s₂`
+Proposition 5(b) and Theorem A).  Here `crit 1 (e^c) = λ(1-λ) F_c'` with `F_c = s₁ + e^c s₂`
 (`hasDerivAt_f`).  So on an interval of the mixed set where `ℓ₂ > 0`, `F_c' > 0` exactly where
 `φ < c`, and the critical points of `F_c` are the solutions of `φ = c`. -/
 theorem crit_eq_exp_sub (c : ℝ) {x : ℝ} (h0 : 0 < x) (h1 : x < 1)

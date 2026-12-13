@@ -32,7 +32,7 @@ variable is called `x` (the paper writes `λ`, which is reserved in Lean).
 * `System.lean`: the reduction from two trinomials to `f`, the dependent case,
   and the bound five for the system as `SignChar.two_trinomials`.
 * `ExactMaximum.lean`: Proposition 5(b), necessity, as `SignChar.prop_five_b_necessity`; the
-  upper bound of Theorem 7 (`r` counts sign changes of `N`); limits of `φ`.
+  upper bound of Theorem A (`r` counts sign changes of `N`); limits of `φ`.
 
 ## The method (Section 3 of the paper)
 

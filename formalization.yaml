@@ -78,8 +78,9 @@ status:
     (at most three solutions for a hump plus an increasing term if alpha_2 + beta_2 <=
     alpha_1 + beta_1 or beta_1 >= 1), the necessity in Proposition 5(b) (five solutions force
     alpha_2 + beta_2 > alpha_1 + beta_1 and three zeros of the cubic N in the mixed set), and the
-    upper bound in Theorem 7 with sign changes of N. Not formalized: the sufficiency in
-    Proposition 5(b), Proposition 5(c) and the attainment in Theorem 7 (existence of
+    upper bound in Theorem A with sign changes of N, and its attainment in row (c) and in row (d)
+    with delta >= 0. Not formalized: the sufficiency in Proposition 5(b), Proposition 5(c) and
+    the attainment in Theorem A in the other cases (existence of
     coefficients), the remark that in the infinite cases no solution is isolated (so the
     bound also holds for isolated solutions, as stated by Li, Rojas and Wang), and the symmetry
     obtained by solving the second trinomial first.

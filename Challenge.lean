@@ -68,4 +68,22 @@ theorem at_most_five (α₁ β₁ α₂ β₂ γ₁ γ₂ : ℝ) (hγ₁ : 0 < �
       γ₁ * t ^ α₁ * (1 - t) ^ β₁ + γ₂ * t ^ α₂ * (1 - t) ^ β₂ = 1}.encard ≤ 5 := by
   sorry
 
+/-- **Five solutions need three zeros of a cubic (Proposition 5(b), necessity).** In the setting
+of `hump_increasing_three`, but without the condition on the sums: if the first term has an
+interior maximum (`α₁, β₁ > 0`), the second is increasing (`α₂ > 0 > β₂`), and the equation has at
+least five solutions in `(0,1)`, then `α₂ + β₂ > α₁ + β₁`, and the cubic
+`N(w) = (ℓ₁(w) - ℓ₂(w)) ℓ₁(w) ℓ₂(w) + (α₁ β₂ - α₂ β₁) w (1 - w)`, where
+`ℓᵢ(w) = αᵢ (1 - w) - βᵢ w`, has three distinct zeros between the maximum `α₁/(α₁ + β₁)` of the
+first term and `1`. -/
+theorem five_solutions_need_three_zeros (α₁ β₁ α₂ β₂ γ₁ γ₂ : ℝ) (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁)
+    (hα₂ : 0 < α₂) (hβ₂ : β₂ < 0) (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂)
+    (h5 : 5 ≤ {t : ℝ | 0 < t ∧ t < 1 ∧
+      γ₁ * t ^ α₁ * (1 - t) ^ β₁ + γ₂ * t ^ α₂ * (1 - t) ^ β₂ = 1}.encard) :
+    α₁ + β₁ < α₂ + β₂ ∧ ∃ w₁ w₂ w₃ : ℝ, α₁ / (α₁ + β₁) < w₁ ∧ w₁ < w₂ ∧ w₂ < w₃ ∧ w₃ < 1 ∧
+      ∀ w ∈ ({w₁, w₂, w₃} : Set ℝ),
+        ((α₁ * (1 - w) - β₁ * w) - (α₂ * (1 - w) - β₂ * w))
+          * ((α₁ * (1 - w) - β₁ * w) * (α₂ * (1 - w) - β₂ * w))
+          + (α₁ * β₂ - α₂ * β₁) * (w * (1 - w)) = 0 := by
+  sorry
+
 end TwoTrinomials

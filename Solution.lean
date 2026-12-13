@@ -71,4 +71,31 @@ theorem at_most_five (α₁ β₁ α₂ β₂ γ₁ γ₂ : ℝ) (hγ₁ : 0 < �
   simp only [f, s, mul_assoc] at hf ⊢
   linarith
 
+theorem five_solutions_need_three_zeros (α₁ β₁ α₂ β₂ γ₁ γ₂ : ℝ) (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁)
+    (hα₂ : 0 < α₂) (hβ₂ : β₂ < 0) (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂)
+    (h5 : 5 ≤ {t : ℝ | 0 < t ∧ t < 1 ∧
+      γ₁ * t ^ α₁ * (1 - t) ^ β₁ + γ₂ * t ^ α₂ * (1 - t) ^ β₂ = 1}.encard) :
+    α₁ + β₁ < α₂ + β₂ ∧ ∃ w₁ w₂ w₃ : ℝ, α₁ / (α₁ + β₁) < w₁ ∧ w₁ < w₂ ∧ w₂ < w₃ ∧ w₃ < 1 ∧
+      ∀ w ∈ ({w₁, w₂, w₃} : Set ℝ),
+        ((α₁ * (1 - w) - β₁ * w) - (α₂ * (1 - w) - β₂ * w))
+          * ((α₁ * (1 - w) - β₁ * w) * (α₂ * (1 - w) - β₂ * w))
+          + (α₁ * β₂ - α₂ * β₁) * (w * (1 - w)) = 0 := by
+  rw [zeros_eq] at h5
+  obtain ⟨T, hT, hTc⟩ := Set.exists_subset_encard_eq h5
+  have hfin : T.Finite := Set.finite_of_encard_eq_coe hTc
+  have hcard : hfin.toFinset.card = 5 := by
+    have : (hfin.toFinset.card : ℕ∞) = ((5 : ℕ) : ℕ∞) := by
+      rw [← hfin.encard_eq_coe_toFinset_card, hTc]; rfl
+    exact_mod_cast this
+  have hZ : ZerosGE (f α₁ β₁ α₂ β₂ γ₁ γ₂) 5 :=
+    ⟨hfin.toFinset, hcard, fun x hx => hT (hfin.mem_toFinset.mp hx)⟩
+  obtain ⟨hσ, w₁, w₂, w₃, h1, h2, h3, h4, z1, z2, z3⟩ :=
+    prop_five_b_necessity hα₁ hβ₁ hα₂ hβ₂ hγ₁ hγ₂ hZ
+  refine ⟨hσ, w₁, w₂, w₃, h1, h2, h3, h4, fun w hw => ?_⟩
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hw
+  rcases hw with rfl | rfl | rfl
+  · exact z1
+  · exact z2
+  · exact z3
+
 end TwoTrinomials

@@ -98,4 +98,26 @@ theorem five_solutions_need_three_zeros (α₁ β₁ α₂ β₂ γ₁ γ₂ : �
   · exact z2
   · exact z3
 
+theorem five_solutions_iff_three_zeros (α₁ β₁ α₂ β₂ : ℝ) (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁)
+    (hα₂ : 0 < α₂) (hβ₂ : β₂ < 0) (hσ : α₁ + β₁ < α₂ + β₂) :
+    (∃ γ₁ γ₂ : ℝ, 0 < γ₁ ∧ 0 < γ₂ ∧ {t : ℝ | 0 < t ∧ t < 1 ∧
+      γ₁ * t ^ α₁ * (1 - t) ^ β₁ + γ₂ * t ^ α₂ * (1 - t) ^ β₂ = 1}.encard = 5) ↔
+    ∃ w₁ w₂ w₃ : ℝ, α₁ / (α₁ + β₁) < w₁ ∧ w₁ < w₂ ∧ w₂ < w₃ ∧ w₃ < 1 ∧
+      ∀ w ∈ ({w₁, w₂, w₃} : Set ℝ),
+        ((α₁ * (1 - w) - β₁ * w) - (α₂ * (1 - w) - β₂ * w))
+          * ((α₁ * (1 - w) - β₁ * w) * (α₂ * (1 - w) - β₂ * w))
+          + (α₁ * β₂ - α₂ * β₁) * (w * (1 - w)) = 0 := by
+  simp only [zeros_eq]
+  rw [prop_five_b hα₁ hβ₁ hα₂ hβ₂ hσ]
+  constructor
+  · rintro ⟨w₁, w₂, w₃, h0, h12, h23, h3, z₁, z₂, z₃⟩
+    refine ⟨w₁, w₂, w₃, h0, h12, h23, h3, fun w hw => ?_⟩
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hw
+    rcases hw with rfl | rfl | rfl
+    · exact z₁
+    · exact z₂
+    · exact z₃
+  · rintro ⟨w₁, w₂, w₃, h0, h12, h23, h3, hw⟩
+    exact ⟨w₁, w₂, w₃, h0, h12, h23, h3, hw w₁ (by simp), hw w₂ (by simp), hw w₃ (by simp)⟩
+
 end TwoTrinomials

@@ -7,7 +7,8 @@
     "TwoTrinomials.hump_increasing_three",
     "TwoTrinomials.hump_increasing_three_of_finite_slope",
     "TwoTrinomials.at_most_five",
-    "TwoTrinomials.five_solutions_need_three_zeros"
+    "TwoTrinomials.five_solutions_need_three_zeros",
+    "TwoTrinomials.five_solutions_iff_three_zeros"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]

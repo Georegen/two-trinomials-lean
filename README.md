@@ -5,9 +5,10 @@ This repository accompanies the paper
 > S. Müller, G. Regensburger, *Two trinomials revisited: exact bounds for every sign pattern
 > of the exponents, formally verified* (preprint in preparation).
 
-It contains a computer-checked proof of the paper's theorems 1–4, of Propositions 5(a) and 6,
-of the necessity part of Proposition 5(b), of the upper bound of Theorem A and of its attainment
-in rows (c) and (d) with `δ ≥ 0`, in the proof assistant
+It contains a computer-checked proof of the paper's theorems 1–4, of Propositions 5(a), 5(b)
+and 6, of the upper bound of Theorem A and of its attainment (existence of coefficients) row by
+row (five zeros only for a hump plus an *increasing* term; the decreasing case follows by
+`λ ↦ 1 − λ` but is not stated separately), in the proof assistant
 [Lean 4](https://lean-lang.org) with the mathematics library
 [Mathlib](https://github.com/leanprover-community/mathlib4).
 
@@ -51,9 +52,26 @@ in rows (c) and (d) with `δ ≥ 0`, in the proof assistant
    near the ends give `m + 1` zeros (`SignChar.zerosGE_of_alternating`), and solutions of
    `φ = c` by the intermediate value theorem.
 
+8. **Five solutions if and only if three zeros of a cubic** (Proposition 5(b) of the paper).
+   If the first term has an interior maximum, the second is increasing and
+   `α₂ + β₂ > α₁ + β₁`, then there are coefficients with exactly five solutions if and only if
+   `N` has three distinct zeros between `α₁/(α₁+β₁)` and `1` (headline statement
+   `TwoTrinomials.five_solutions_iff_three_zeros`; `SignChar.prop_five_b`,
+   `SignChar.prop_five_b_sufficiency`).
+9. **Attainment in Theorem A, all rows** (`TwoTrinomials/Shapes.lean`). `F_c = s₁ + e^c s₂`
+   tends to `0` or `∞` at each end; so `Z(f) ≥ m + 1` needs only a few points where `F_c` lies
+   alternately above and below a level, and these come from points where `F_c'` has a given
+   sign, i.e. from a choice of `c` between two values of `φ`. Formalized: row (a) one zero; rows
+   (b)–(d) two zeros for every ratio `γ₂/γ₁`; row (d) with `N < 0` somewhere in `(0,1)` and
+   row (e) with `N > 0` somewhere in the mixed set (that is, `r = 2`) four zeros; row (f) four
+   zeros; row (g) three zeros; and, with the upper bounds, `max Z(f) = 1 + k + r` in rows (a),
+   (b), (c), (f) and (g) with `σ₂ ≤ σ₁` (`max_both_increasing`, `max_two_valleys`,
+   `max_valley_decreasing`, `max_hump_valley`, `max_hump_increasing_three`,
+   `max_hump_decreasing_three`).
+
 ## How to read the Lean statements without knowing Lean
 
-The file [`Challenge.lean`](Challenge.lean) contains only the six headline statements, written
+The file [`Challenge.lean`](Challenge.lean) contains only the seven headline statements, written
 with Mathlib notions alone. A statement such as
 
 ```lean
@@ -84,6 +102,7 @@ of Lean's logic are used (`propext`, `Classical.choice`, `Quot.sound`).
 | `TwoTrinomials/Examples.lean` | certified examples for every bound; `table_attained` (Theorem 2) | Section 7 |
 | `TwoTrinomials/ExactMaximum.lean` | Proposition 5(b), necessity; Theorem A, upper bound with sign changes; the identity for `F_c` and the limits of `φ` | Sections 4, 8 |
 | `TwoTrinomials/Attainment.lean` | Theorem A, attainment: level crossings, solutions of `φ = c`, one critical point; rows (c) and (d) with `δ ≥ 0` | Section 8 |
+| `TwoTrinomials/Shapes.lean` | limits of `F_c`; attainment from the shape of `F_c` in all rows; Proposition 5(b), sufficiency, and `prop_five_b` | Section 8 |
 | `TwoTrinomials/System.lean` | the reduction from two trinomials; the dependent case; `two_trinomials_general` (Theorem 4); the systems with five solutions | Sections 2, 6 |
 | `Challenge.lean`, `Solution.lean`, `comparator.json` | the headline statements and their proofs, in the format of the [Palomar](https://github.com/PalomarRegistry) registry | |
 
@@ -109,6 +128,10 @@ The variable `λ` of the paper is called `x` or `t` in Lean, because `λ` is a r
 | Proposition 5(a) | `prop_five_a`; `zerosLE_hump_increasing_three_finite_slope`, `zerosLE_hump_decreasing_three_finite_slope` |
 | proof of Proposition 5(a): `(1−λ)φ′ = ψ₀(u) + D(u)`, `u = (1−λ)/λ` | `ψ₀`, `D`, `one_sub_mul_φ'`, `D_neg`, `D_mono`, `ψ₀_lt`, `φ'_zeros_finite_slope` |
 | Proposition 5(b), necessity | `prop_five_b_necessity`, `four_crit_of_zerosGE_five` |
+| Proposition 5(b), sufficiency; the equivalence | `prop_five_b_sufficiency`, `attain_five_of_local_min`; `prop_five_b` |
+| `F_c = s₁ + e^c s₂` and its limits `0` or `∞` at `0` and `1` | `F`, `f_one_exp`, `tendsto_F_zero_nhds`, `tendsto_F_zero_atTop`, `tendsto_F_one_nhds`, `tendsto_F_one_atTop`; `tendsto_s_zero_nhds`, … |
+| `f = γ₁F_c − 1` has `m + 1` zeros if `F_c − 1/γ₁` alternates in sign | `attain_of_levels`; `attain_one`, `attain_one'`, `attain_two_top`, `attain_two_zero`, `attain_three`, `attain_three'`, `attain_four_top`, `attain_four_zero` |
+| Theorem A, attainment, row by row | `attain_both_increasing`, `attain_both_decreasing`, `attain_two_of_unbounded`, `attain_two_humps_two`, `attain_decreasing_increasing_four`, `attain_two_humps_four`, `attain_hump_valley`, `attain_hump_increasing`, `attain_hump_decreasing`; `max_both_increasing`, `max_two_valleys`, `max_valley_decreasing`, `max_hump_valley`, `max_hump_increasing_three`, `max_hump_decreasing_three` |
 | Theorem A, upper bound `Z(f) ≤ 1 + k + r` with `r` sign changes of `N` | `zerosLE_of_mixed_one_sign_changes`, `zerosLE_of_mixed_two_sign_changes`; `crit_zerosInLE_of_sign_changes` |
 | no sign change of `N` on an interval of the mixed set: `f′` has at most one zero there | `N_eq_zero_of_crit_of_no_sign_change`, `crit_zerosInLE_one_of_no_sign_change` |
 | `N` is not the zero polynomial if the mixed set is not empty | `exists_N_ne_zero` |
@@ -138,12 +161,14 @@ The toolchain is `leanprover/lean4:v4.36.0` with Mathlib at tag `v4.36.0`.
 
 ## Scope and relation to other work
 
-The sufficiency part of Proposition 5(b), Proposition 5(c) (five solutions do occur for
-`β₁ < 1`), and the attainment part of Theorem A beyond rows (c) and (d) with `δ ≥ 0` are not
-formalized; their proofs choose the coefficients through solutions of `φ = c` and comparisons of
-critical values. The limits of `φ`, the identity for `F_c` and the general tools used there
-(level crossings, solutions of `φ = c`) are formalized (`ExactMaximum.lean`,
-`Attainment.lean`).
+Proposition 5(c) (five solutions do occur for `β₁ < 1`) is not formalized. Theorem A is
+formalized row by row, not as one statement: the number `r` of sign changes of `N` in the mixed
+set is not defined in Lean. In the rows where `r` can be `0` or `2` (row (d) with `δ < 0`, row
+(e)), the attainment of four is stated with the hypothesis that `N` takes, somewhere in the mixed
+set, the sign opposite to its sign at the ends (`N < 0` in row (d), `N > 0` in row (e)), which is
+equivalent to `r = 2` there; in row (g) with `σ₂ > σ₁`,
+`r = 3` is Proposition 5(b). The upper bound with sign changes is
+`zerosLE_of_mixed_one_sign_changes`, `zerosLE_of_mixed_two_sign_changes`.
 
 Li, Rojas and Wang state the bound five for *isolated* positive solutions; here it is proved
 under the assumption that there are only finitely many. The two agree: the paper shows that in

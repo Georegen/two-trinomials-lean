@@ -76,12 +76,12 @@ status:
     dependent case, the bound five for two arbitrary trinomial equations with finitely many
     positive solutions, two systems with exactly five positive solutions, and Proposition 5(a)
     (at most three solutions for a hump plus an increasing term if alpha_2 + beta_2 <=
-    alpha_1 + beta_1 or beta_1 >= 1), the necessity in Proposition 5(b) (five solutions force
-    alpha_2 + beta_2 > alpha_1 + beta_1 and three zeros of the cubic N in the mixed set), and the
-    upper bound in Theorem A with sign changes of N, and its attainment in row (c) and in row (d)
-    with delta >= 0. Not formalized: the sufficiency in Proposition 5(b), Proposition 5(c) and
-    the attainment in Theorem A in the other cases (existence of
-    coefficients), the remark that in the infinite cases no solution is isolated (so the
+    alpha_1 + beta_1 or beta_1 >= 1), Proposition 5(b) (for alpha_2 + beta_2 > alpha_1 + beta_1,
+    five solutions for suitable coefficients if and only if the cubic N has three distinct zeros
+    in the mixed set), the upper bound in Theorem A with sign changes of N, and its attainment
+    (existence of coefficients) row by row, with "r = 2" stated as "N takes, somewhere in the
+    mixed set, the sign opposite to its sign at the ends". Not formalized: Proposition 5(c), Theorem A as a single
+    statement with the number of sign changes of N, the remark that in the infinite cases no solution is isolated (so the
     bound also holds for isolated solutions, as stated by Li, Rojas and Wang), and the symmetry
     obtained by solving the second trinomial first.
   sorry_count: 0

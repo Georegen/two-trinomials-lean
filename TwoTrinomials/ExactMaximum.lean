@@ -39,7 +39,8 @@ critical point, and `r` sign changes give at most `r + 1` critical points per in
   increasing term.
 
 The tools for the attainment part of Theorem A, and its first cases, are in
-`TwoTrinomials/Attainment.lean`; the sufficiency part of Proposition 5(b) is not formalized.
+`TwoTrinomials/Attainment.lean`; the attainment in all rows and the sufficiency part of
+Proposition 5(b) are in `TwoTrinomials/Shapes.lean`.
 -/
 
 open Real Set Filter Topology

@@ -33,8 +33,12 @@ of critical values:
   with `F_{c₀}(p) > F_{c₀}(w) > F_{c₀}(q)` keep these inequalities for `c` near `c₀`, because
   `F_c(x) = F_{c₀}(x) + (e^c - e^{c₀}) s₂(x)`, and `F_c` rises at `w`.  This replaces the
   continuity argument for the critical points `ν₁ → m₁`, `ν₄ → m₄` in the paper.
-* **Proposition 5(b), sufficiency** (`prop_five_b_sufficiency`): three zeros of `N` in
-  `(λ₁*, 1)` and `σ₂ > σ₁` give a strict local minimum of `φ` at the middle zero.
+* **Proposition 5(b), sufficiency** (`prop_five_b_sufficiency`, `five_of_three_zeros`): three
+  zeros of `N` in `(λ₁*, 1)` give a strict local minimum of `φ` at the middle zero.  The
+  assumption `σ₂ > σ₁` is not needed: `N(λ₁*) < 0` and the three zeros force a positive leading
+  coefficient.
+
+Theorem A as a single statement, with sign chains, is in `TwoTrinomials/TheoremA.lean`.
 -/
 
 open Real Set Filter Topology
@@ -589,30 +593,35 @@ theorem attain_five_of_local_min (hα₁ : 0 < α₁) (hα₂ : 0 < α₂) (hβ 
         norm_num; linarith)
   exact ⟨γ₁, γ₂, g1, g2, h⟩
 
-/-- **Proposition 5(b), sufficiency.** For a hump plus an increasing term with `σ₂ > σ₁`, if `N`
-has three distinct zeros `w₁ < w₂ < w₃` in `(λ₁*, 1)`, there are coefficients with five zeros.
-Since `N = N₃ (λ-w₁)(λ-w₂)(λ-w₃)` with `N₃ = (σ₂-σ₁)σ₁σ₂ > 0`, `φ` falls on `[w₁,w₂]` and rises
-on `[w₂,w₃]`, so `w₂` is a strict local minimum of `φ`. -/
-theorem prop_five_b_sufficiency (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁) (hα₂ : 0 < α₂) (hβ₂ : β₂ < 0)
-    (hσ : α₁ + β₁ < α₂ + β₂) {w₁ w₂ w₃ : ℝ} (h0 : α₁ / (α₁ + β₁) < w₁) (h12 : w₁ < w₂)
+/-- **Five zeros from three zeros of `N`** (Proposition 5(b), sufficiency, without assuming
+`σ₂ > σ₁`). For a hump plus an increasing term, if `N` has three distinct zeros
+`w₁ < w₂ < w₃` in `(λ₁*, 1)`, there are coefficients with five zeros.  Since
+`N = N₃ (λ-w₁)(λ-w₂)(λ-w₃)` and `N(λ₁*) < 0`, the leading coefficient `N₃` is positive, so `φ`
+falls on `[w₁,w₂]` and rises on `[w₂,w₃]`, and `w₂` is a strict local minimum of `φ`. -/
+theorem five_of_three_zeros (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁) (hα₂ : 0 < α₂) (hβ₂ : β₂ < 0)
+    {w₁ w₂ w₃ : ℝ} (h0 : α₁ / (α₁ + β₁) < w₁) (h12 : w₁ < w₂)
     (h23 : w₂ < w₃) (h3 : w₃ < 1) (z₁ : N α₁ β₁ α₂ β₂ w₁ = 0) (z₂ : N α₁ β₁ α₂ β₂ w₂ = 0)
     (z₃ : N α₁ β₁ α₂ β₂ w₃ = 0) :
     ∃ γ₁ γ₂ : ℝ, 0 < γ₁ ∧ 0 < γ₂ ∧ ZerosGE (f α₁ β₁ α₂ β₂ γ₁ γ₂) 5 := by
   obtain ⟨t0, t1, tl⟩ := turning_point hα₁ hβ₁
   have hσ₁ : 0 < α₁ + β₁ := add_pos hα₁ hβ₁
-  have hσ₂ : 0 < α₂ + β₂ := hσ₁.trans hσ
   have hw0 : 0 < w₁ := t0.trans h0
   have hl₁ : ∀ x, w₁ ≤ x → ℓ α₁ β₁ x < 0 := fun x hx => by
     have := ℓ_lt_of_sum_pos hσ₁ (h0.trans_le hx) (α := α₁); rwa [tl] at this
   have hl₂ : ∀ x, 0 < x → x < 1 → 0 < ℓ α₂ β₂ x := fun x a b => ℓ_pos_of_increasing hα₂ hβ₂ a b
-  have hN₃ : 0 < N₃ α₁ β₁ α₂ β₂ := by
-    have e : N₃ α₁ β₁ α₂ β₂ = (α₂ + β₂ - (α₁ + β₁)) * ((α₁ + β₁) * (α₂ + β₂)) := by
-      simp only [N₃]; ring
-    rw [e]; exact mul_pos (by linarith) (mul_pos hσ₁ hσ₂)
   rw [N_cubic] at z₁ z₂ z₃
   have hfac : ∀ x, N α₁ β₁ α₂ β₂ x
       = N₃ α₁ β₁ α₂ β₂ * (x - w₁) * (x - w₂) * (x - w₃) := fun x => by
     rw [N_cubic]; exact cubic_eq_of_three_zeros h12 h23 z₁ z₂ z₃ x
+  have hN₃ : 0 < N₃ α₁ β₁ α₂ β₂ := by
+    have hτ := (N_signs_hump_increasingW hα₁ hβ₁ (IncreasingW.of_strict ⟨hα₂, hβ₂⟩)).1
+    rw [hfac] at hτ
+    have hP : (α₁ / (α₁ + β₁) - w₁) * (α₁ / (α₁ + β₁) - w₂) * (α₁ / (α₁ + β₁) - w₃) < 0 :=
+      mul_neg_of_pos_of_neg (mul_pos_of_neg_of_neg (by linarith) (by linarith)) (by linarith)
+    by_contra hc
+    have := mul_nonneg_of_nonpos_of_nonpos (not_lt.mp hc) hP.le
+    rw [← mul_assoc, ← mul_assoc] at this
+    linarith
   have hcont : ∀ a b, w₁ ≤ a → b ≤ w₃ → ContinuousOn (φ α₁ β₁ α₂ β₂) (Icc a b) := fun a b ha hb =>
     continuousOn_φ (fun x hx => ⟨hw0.trans_le (ha.trans hx.1), hx.2.trans_lt (hb.trans_lt h3)⟩)
       fun x hx => ⟨(hl₁ x (ha.trans hx.1)).ne,
@@ -648,6 +657,16 @@ theorem prop_five_b_sufficiency (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁) (hα�
   rcases lt_or_gt_of_ne hxw with h | h
   · exact anti ⟨hx1.le, h.le⟩ ⟨h12.le, le_rfl⟩ h
   · exact mono ⟨le_rfl, h23.le⟩ ⟨h.le, hx3.le⟩ h
+
+/-- **Proposition 5(b), sufficiency.** For a hump plus an increasing term with `σ₂ > σ₁`, if `N`
+has three distinct zeros `w₁ < w₂ < w₃` in `(λ₁*, 1)`, there are coefficients with five zeros.
+The assumption `σ₂ > σ₁` is not needed (`five_of_three_zeros`): three such zeros force it. -/
+theorem prop_five_b_sufficiency (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁) (hα₂ : 0 < α₂) (hβ₂ : β₂ < 0)
+    (_hσ : α₁ + β₁ < α₂ + β₂) {w₁ w₂ w₃ : ℝ} (h0 : α₁ / (α₁ + β₁) < w₁) (h12 : w₁ < w₂)
+    (h23 : w₂ < w₃) (h3 : w₃ < 1) (z₁ : N α₁ β₁ α₂ β₂ w₁ = 0) (z₂ : N α₁ β₁ α₂ β₂ w₂ = 0)
+    (z₃ : N α₁ β₁ α₂ β₂ w₃ = 0) :
+    ∃ γ₁ γ₂ : ℝ, 0 < γ₁ ∧ 0 < γ₂ ∧ ZerosGE (f α₁ β₁ α₂ β₂ γ₁ γ₂) 5 :=
+  five_of_three_zeros hα₁ hβ₁ hα₂ hβ₂ h0 h12 h23 h3 z₁ z₂ z₃
 
 /-! ## Theorem A in the rows with `1 + k + r` fixed by the signs -/
 
@@ -703,11 +722,10 @@ theorem max_hump_decreasing_three (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁) (hα
   ⟨attain_hump_decreasing hα₁ hβ₁ hα₂ hβ₂, fun _ _ h1 h2 =>
     zerosLE_hump_decreasing_three hα₁ hβ₁ hα₂ hβ₂ h1 h2 hσ⟩
 
-/-- **Proposition 5(b)**: for a hump plus an increasing term with `σ₂ > σ₁`, there are
-coefficients with exactly five zeros if and only if `N` has three distinct zeros in
-`(λ₁*, 1)`. -/
-theorem prop_five_b (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁) (hα₂ : 0 < α₂) (hβ₂ : β₂ < 0)
-    (hσ : α₁ + β₁ < α₂ + β₂) :
+/-- **Proposition 5(b)**: for a hump plus an increasing term, there are coefficients with
+exactly five zeros if and only if `N` has three distinct zeros in `(λ₁*, 1)`. (The paper's
+former hypothesis `σ₂ > σ₁` is not needed: both sides imply it.) -/
+theorem prop_five_b (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁) (hα₂ : 0 < α₂) (hβ₂ : β₂ < 0) :
     (∃ γ₁ γ₂ : ℝ, 0 < γ₁ ∧ 0 < γ₂ ∧
       {x : ℝ | 0 < x ∧ x < 1 ∧ f α₁ β₁ α₂ β₂ γ₁ γ₂ x = 0}.encard = 5) ↔
     ∃ w₁ w₂ w₃, α₁ / (α₁ + β₁) < w₁ ∧ w₁ < w₂ ∧ w₂ < w₃ ∧ w₃ < 1 ∧
@@ -723,7 +741,7 @@ theorem prop_five_b (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁) (hα₂ : 0 < α�
     exact_mod_cast this
   · rintro ⟨w₁, w₂, w₃, h0, h12, h23, h3, z₁, z₂, z₃⟩
     obtain ⟨γ₁, γ₂, g1, g2, h⟩ :=
-      prop_five_b_sufficiency hα₁ hβ₁ hα₂ hβ₂ hσ h0 h12 h23 h3 z₁ z₂ z₃
+      five_of_three_zeros hα₁ hβ₁ hα₂ hβ₂ h0 h12 h23 h3 z₁ z₂ z₃
     exact ⟨γ₁, γ₂, g1, g2, le_antisymm (zerosLE_hump_increasing hα₁ hβ₁ hα₂ hβ₂ g1 g2).encard_le
       h.le_encard⟩
 

@@ -71,19 +71,23 @@ review:
 status:
   scope: >-
     Formalized: the reduction from two trinomial equations to the one-variable equation, the
-    exact bounds for every sign pattern of the exponents (including zero exponents and the
-    case where the equation holds identically), an example attaining every bound, the
-    dependent case, the bound five for two arbitrary trinomial equations with finitely many
-    positive solutions, two systems with exactly five positive solutions, and Proposition 5(a)
-    (at most three solutions for a hump plus an increasing term if alpha_2 + beta_2 <=
-    alpha_1 + beta_1 or beta_1 >= 1), Proposition 5(b) (for alpha_2 + beta_2 > alpha_1 + beta_1,
-    five solutions for suitable coefficients if and only if the cubic N has three distinct zeros
-    in the mixed set), the upper bound in Theorem A with sign changes of N, and its attainment
-    (existence of coefficients) row by row, with "r = 2" stated as "N takes, somewhere in the
-    mixed set, the sign opposite to its sign at the ends". Not formalized: Proposition 5(c), Theorem A as a single
-    statement with the number of sign changes of N, the remark that in the infinite cases no solution is isolated (so the
-    bound also holds for isolated solutions, as stated by Li, Rojas and Wang), and the symmetry
-    obtained by solving the second trinomial first.
+    exact bounds for every sign pattern of the exponents (Theorem 1, also as a headline statement
+    with the shapes written as sign conditions), including zero exponents and the case where the
+    equation holds identically, an example attaining every bound (Theorem 2, also as a headline
+    statement with the exact number of solutions in every line of the table), the dependent case,
+    the bound five for two arbitrary trinomial equations with finitely many positive solutions,
+    two systems with exactly five positive solutions, Theorem A (the exact maximum 1 + k + r) as
+    one statement, with the number k + r expressed as the length of a longest sign chain (points
+    of the mixed set at which the cubic N alternates in sign within each interval of the mixed
+    set), Proposition 5(a) (at most three solutions for a hump plus an increasing term if
+    alpha_2 + beta_2 <= alpha_1 + beta_1 or beta_1 >= 1), Proposition 5(b) (five
+    solutions for suitable coefficients if and only if N has three distinct zeros in the mixed
+    set), and Proposition 5(c) (for beta_1 < 1 such an
+    increasing term exists), together: a hump plus a suitable increasing term has exactly five
+    solutions for suitable coefficients if and only if beta_1 < 1. Not formalized: the remark
+    that in the infinite cases no solution is isolated (so the bound also holds for isolated
+    solutions, as stated by Li, Rojas and Wang), and the symmetry obtained by solving the second
+    trinomial first.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]

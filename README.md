@@ -5,10 +5,8 @@ This repository accompanies the paper
 > S. Müller, G. Regensburger, *Two trinomials revisited: exact bounds for every sign pattern
 > of the exponents, formally verified* (preprint in preparation).
 
-It contains a computer-checked proof of the paper's theorems 1–4, of Propositions 5(a), 5(b)
-and 6, of the upper bound of Theorem A and of its attainment (existence of coefficients) row by
-row (five zeros only for a hump plus an *increasing* term; the decreasing case follows by
-`λ ↦ 1 − λ` but is not stated separately), in the proof assistant
+It contains a computer-checked proof of the paper's Theorem A (the exact maximum), of
+theorems 1–4, and of Propositions 5(a), 5(b), 5(c) and 6, in the proof assistant
 [Lean 4](https://lean-lang.org) with the mathematics library
 [Mathlib](https://github.com/leanprover-community/mathlib4).
 
@@ -53,9 +51,9 @@ row (five zeros only for a hump plus an *increasing* term; the decreasing case f
    `φ = c` by the intermediate value theorem.
 
 8. **Five solutions if and only if three zeros of a cubic** (Proposition 5(b) of the paper).
-   If the first term has an interior maximum, the second is increasing and
-   `α₂ + β₂ > α₁ + β₁`, then there are coefficients with exactly five solutions if and only if
-   `N` has three distinct zeros between `α₁/(α₁+β₁)` and `1` (headline statement
+   If the first term has an interior maximum and the second is increasing, then there are
+   coefficients with exactly five solutions if and only if `N` has three distinct zeros between
+   `α₁/(α₁+β₁)` and `1` (headline statement
    `TwoTrinomials.five_solutions_iff_three_zeros`; `SignChar.prop_five_b`,
    `SignChar.prop_five_b_sufficiency`).
 9. **Attainment in Theorem A, all rows** (`TwoTrinomials/Shapes.lean`). `F_c = s₁ + e^c s₂`
@@ -68,10 +66,35 @@ row (five zeros only for a hump plus an *increasing* term; the decreasing case f
    (b), (c), (f) and (g) with `σ₂ ≤ σ₁` (`max_both_increasing`, `max_two_valleys`,
    `max_valley_decreasing`, `max_hump_valley`, `max_hump_increasing_three`,
    `max_hump_decreasing_three`).
+10. **Theorem A as one statement: the exact maximum** (headline statement
+   `TwoTrinomials.exact_maximum`; `SignChar.theorem_A` in `TwoTrinomials/TheoremA.lean`). For
+   nonzero exponents without a common turning point, there are coefficients with at least
+   `n + 1` solutions if and only if there is a *sign chain* of length `n`: points
+   `y 0 < ⋯ < y (n−1)` of the mixed set `M` with `N(y i) ≠ 0` such that `N` has opposite signs at
+   two consecutive points whenever the closed interval between them lies in `M`. The longest
+   chain has length `k + r` (one alternating sequence per interval of `M`), so this is
+   `max Z(f) = 1 + k + r` without defining `k` and `r`. Upper bound: `n + 1` zeros give `n`
+   critical points, and a chain is built next to them (`chain_of_crit`). Attainment: in every
+   row the length of a chain is bounded by the signs of `N` (sign rule, concave rule, values of
+   `N` at the ends, a nonzero cubic has no four sign changes), and the attainment results of
+   `Shapes.lean` apply (`attains`); exchanging the terms and `λ ↦ 1 − λ` reduce the sixteen sign
+   patterns to seven.
+11. **An infinite slope allows five solutions** (Proposition 5(c)). For a hump with `β₁ < 1`
+   there is an increasing term with `α₂ + β₂ > α₁ + β₁` for which `N` has three distinct zeros
+   in `(λ₁*, 1)` (headline statement `TwoTrinomials.three_zeros_of_infinite_slope`;
+   `SignChar.prop_five_c`). The proof is simpler than in the paper: for `β₂ = 0`,
+   `N = α₂(1−λ)(ℓ₁² − α₂(1−λ)ℓ₁ − β₁λ)`, which for large `α₂` is positive at the midpoint of
+   `(λ₁*, 1)` and negative near `1` (as `β₁ < 1`); then perturb `β₂` slightly below `0`. With
+   Propositions 5(a) and 5(b): for a hump, there are an increasing term and coefficients with
+   exactly five solutions if and only if `β₁ < 1` (headline statement
+   `TwoTrinomials.five_solutions_iff_infinite_slope`; `SignChar.exists_five_iff`).
+12. **The table and its sharpness as headline statements** (`TwoTrinomials.table`,
+   `TwoTrinomials.table_attained`): Theorems 1 and 2 with the shapes written as sign conditions
+   on the exponents and every line of the table attained with exactly that number of solutions.
 
 ## How to read the Lean statements without knowing Lean
 
-The file [`Challenge.lean`](Challenge.lean) contains only the seven headline statements, written
+The file [`Challenge.lean`](Challenge.lean) contains only the twelve headline statements, written
 with Mathlib notions alone. A statement such as
 
 ```lean
@@ -103,6 +126,8 @@ of Lean's logic are used (`propext`, `Classical.choice`, `Quot.sound`).
 | `TwoTrinomials/ExactMaximum.lean` | Proposition 5(b), necessity; Theorem A, upper bound with sign changes; the identity for `F_c` and the limits of `φ` | Sections 4, 8 |
 | `TwoTrinomials/Attainment.lean` | Theorem A, attainment: level crossings, solutions of `φ = c`, one critical point; rows (c) and (d) with `δ ≥ 0` | Section 8 |
 | `TwoTrinomials/Shapes.lean` | limits of `F_c`; attainment from the shape of `F_c` in all rows; Proposition 5(b), sufficiency, and `prop_five_b` | Section 8 |
+| `TwoTrinomials/TheoremA.lean` | Theorem A as one statement with sign chains: the mixed set, chains, the upper bound and the attainment for all sign patterns; `theorem_A` | Sections 2, 8 |
+| `TwoTrinomials/InfiniteSlope.lean` | Proposition 5(c); `exists_five_iff` (5(a)–(c) together) | Section 8 |
 | `TwoTrinomials/System.lean` | the reduction from two trinomials; the dependent case; `two_trinomials_general` (Theorem 4); the systems with five solutions | Sections 2, 6 |
 | `Challenge.lean`, `Solution.lean`, `comparator.json` | the headline statements and their proofs, in the format of the [Palomar](https://github.com/PalomarRegistry) registry | |
 
@@ -128,7 +153,9 @@ The variable `λ` of the paper is called `x` or `t` in Lean, because `λ` is a r
 | Proposition 5(a) | `prop_five_a`; `zerosLE_hump_increasing_three_finite_slope`, `zerosLE_hump_decreasing_three_finite_slope` |
 | proof of Proposition 5(a): `(1−λ)φ′ = ψ₀(u) + D(u)`, `u = (1−λ)/λ` | `ψ₀`, `D`, `one_sub_mul_φ'`, `D_neg`, `D_mono`, `ψ₀_lt`, `φ'_zeros_finite_slope` |
 | Proposition 5(b), necessity | `prop_five_b_necessity`, `four_crit_of_zerosGE_five` |
-| Proposition 5(b), sufficiency; the equivalence | `prop_five_b_sufficiency`, `attain_five_of_local_min`; `prop_five_b` |
+| Proposition 5(b), sufficiency; the equivalence | `prop_five_b_sufficiency`, `five_of_three_zeros` (without `σ₂ > σ₁`), `attain_five_of_local_min`; `prop_five_b` |
+| Proposition 5(c) | `prop_five_c`; with 5(a), 5(b): `exists_five_iff` |
+| Theorem A (one statement) | `theorem_A`; the mixed set `mixed`, sign chains `IsChain`; upper bound `chain_of_zerosGE`, `chain_of_crit`; attainment `attains`, `Attains.swap`, `Attains.reflect`, `attains_DI`, `attains_VV`, `attains_VI`, `attains_HH`, `attains_HV`, `attains_HI` |
 | `F_c = s₁ + e^c s₂` and its limits `0` or `∞` at `0` and `1` | `F`, `f_one_exp`, `tendsto_F_zero_nhds`, `tendsto_F_zero_atTop`, `tendsto_F_one_nhds`, `tendsto_F_one_atTop`; `tendsto_s_zero_nhds`, … |
 | `f = γ₁F_c − 1` has `m + 1` zeros if `F_c − 1/γ₁` alternates in sign | `attain_of_levels`; `attain_one`, `attain_one'`, `attain_two_top`, `attain_two_zero`, `attain_three`, `attain_three'`, `attain_four_top`, `attain_four_zero` |
 | Theorem A, attainment, row by row | `attain_both_increasing`, `attain_both_decreasing`, `attain_two_of_unbounded`, `attain_two_humps_two`, `attain_decreasing_increasing_four`, `attain_two_humps_four`, `attain_hump_valley`, `attain_hump_increasing`, `attain_hump_decreasing`; `max_both_increasing`, `max_two_valleys`, `max_valley_decreasing`, `max_hump_valley`, `max_hump_increasing_three`, `max_hump_decreasing_three` |
@@ -161,14 +188,11 @@ The toolchain is `leanprover/lean4:v4.36.0` with Mathlib at tag `v4.36.0`.
 
 ## Scope and relation to other work
 
-Proposition 5(c) (five solutions do occur for `β₁ < 1`) is not formalized. Theorem A is
-formalized row by row, not as one statement: the number `r` of sign changes of `N` in the mixed
-set is not defined in Lean. In the rows where `r` can be `0` or `2` (row (d) with `δ < 0`, row
-(e)), the attainment of four is stated with the hypothesis that `N` takes, somewhere in the mixed
-set, the sign opposite to its sign at the ends (`N < 0` in row (d), `N > 0` in row (e)), which is
-equivalent to `r = 2` there; in row (g) with `σ₂ > σ₁`,
-`r = 3` is Proposition 5(b). The upper bound with sign changes is
-`zerosLE_of_mixed_one_sign_changes`, `zerosLE_of_mixed_two_sign_changes`.
+Theorem A is stated with sign chains instead of the numbers `k` and `r`, which are not defined
+in Lean: there are coefficients with at least `n + 1` solutions if and only if there is a chain
+of length `n`, for every `n`; the longest chain has length `k + r`. Not formalized: the remark
+that in the infinite cases no solution is isolated, and the symmetry obtained by solving the
+second trinomial first.
 
 Li, Rojas and Wang state the bound five for *isolated* positive solutions; here it is proved
 under the assumption that there are only finitely many. The two agree: the paper shows that in

@@ -38,7 +38,7 @@ sources:
       Discrete Comput. Geom. 30 (2003), 379-414. The theorem two_trinomials is their bound five
       (they bound isolated solutions; here: finitely many solutions). Our proof is different
       and does not use their lemmas; the reduction to one variable is theirs.
-  - title: "Revisiting and formalizing two trinomials: exact bounds for every sign pattern of the exponents"
+  - title: "Two trinomials revisited: exact bounds for every sign pattern of the exponents, formally verified"
     relationship: formalizes
     type: paper
     authors: ["S. Müller", "G. Regensburger"]

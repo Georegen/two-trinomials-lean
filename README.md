@@ -2,8 +2,8 @@
 
 This repository accompanies the paper
 
-> S. Müller, G. Regensburger, *Revisiting and formalizing two trinomials: exact bounds for every
-> sign pattern of the exponents* (preprint in preparation).
+> S. Müller, G. Regensburger, *Two trinomials revisited: exact bounds for every sign pattern
+> of the exponents, formally verified* (preprint in preparation).
 
 It contains a complete, computer-checked proof of the paper's results in the proof assistant
 [Lean 4](https://lean-lang.org) with the mathematics library

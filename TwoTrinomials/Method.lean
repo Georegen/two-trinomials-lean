@@ -7,8 +7,8 @@ public import Mathlib
 /-!
 # Two trinomials: sums of two sign-characteristic functions
 
-This file and the four files below formalize the paper "Revisiting and formalizing two
-trinomials: exact bounds for every sign pattern of the exponents"
+This file and the four files below formalize the paper "Two trinomials revisited: exact
+bounds for every sign pattern of the exponents, formally verified"
 (preprint in preparation).  The notation follows the paper, except that the
 variable is called `x` (the paper writes `λ`, which is reserved in Lean).
 

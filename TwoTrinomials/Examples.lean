@@ -12,9 +12,10 @@ For every row of the table there are exponents of that row and positive coeffici
 are found from sign changes of `f` at rational points (intermediate value theorem,
 `zerosGE_of_signs`).  For integer exponents `f` is rational at rational points, and `norm_num`
 computes its sign exactly.  For rational exponents `p/q`, rational bounds `L ≤ x^(p/q) ≤ U`
-follow from `L^q ≤ x^p ≤ U^q` (`rpow_ge_of_pow`, `rpow_le_of_pow`).  The example with five
-zeros is the system `x⁵/y + a y = 1`, `y⁵/x + b x = 1`, `a = b = 1.392`, of the fewnomials
-paper of Müller and Regensburger.
+follow from `L^q ≤ x^p ≤ U^q` (`rpow_ge_of_pow`, `rpow_le_of_pow`).  There are two examples
+with five zeros: the polynomial system `10 x⁵ + 7 y² - 4 y = 0`, `10 y⁵ + 7 x² - 4 x = 0`
+(`example_polynomial_five`), and the earlier system `x⁵/y + a y = 1`, `y⁵/x + b x = 1`,
+`a = b = 1.392`, of the fewnomials paper of Müller and Regensburger (`example_paper_five`).
 -/
 
 open Real Set
@@ -266,6 +267,74 @@ theorem example_paper_five : ZerosGE (f (1/5 : ℝ) (1/5 : ℝ) (-1/5 : ℝ) (24
     (rpow_le_of_pow (1) 5 (x := (1 - (1/2 : ℝ))) (e := (1/5 : ℝ)) (U := (63388519640293/72814288236429 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
     (rpow_le_of_pow (-1) 5 (x := (1/2 : ℝ)) (e := (-1/5 : ℝ)) (U := (105417576326183/91771330451979 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
     (rpow_le_of_pow (24) 5 (x := (1 - (1/2 : ℝ))) (e := (24/5 : ℝ)) (U := (293719325249/8182320769479 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (by norm_num)
+  refine zerosGE_of_signs ![(1/100 : ℝ), (1/25 : ℝ), (1/10 : ℝ), (1/5 : ℝ), (1/3 : ℝ), (1/2 : ℝ)] ?_ ?_ ?_ (continuousOn_f _ _ _ _ _ _) ?_
+  · exact Fin.strictMono_iff_lt_succ.mpr (by intro i; fin_cases i <;> norm_num)
+  · norm_num
+  · norm_num
+  intro i; fin_cases i
+  exacts [mul_neg_of_pos_of_neg s0 s1, mul_neg_of_neg_of_pos s1 s2, mul_neg_of_pos_of_neg s2 s3, mul_neg_of_neg_of_pos s3 s4, mul_neg_of_pos_of_neg s4 s5]
+
+/-- **Row (g), five zeros: a polynomial system of degree five.** For positive `x`, `y` the system
+`10 x⁵ + 7 y² - 4 y = 0`, `10 y⁵ + 7 x² - 4 x = 0` is `c x⁵/y + a y = 1`, `c y⁵/x + a x = 1` with
+`c = 5/2`, `a = 7/4`; with `λ = c x⁵/y` it gives
+`f = a^(4/5) c^(-1/5) s_(1/5,1/5) + c^(6/5) a^(-24/5) s_(-1/5,24/5) - 1`, a hump plus a
+decreasing term (`polynomial_fSys`).  The coefficients are products of two powers; their
+bounds are products of the bounds of the factors. -/
+theorem example_polynomial_five : ZerosGE (f (1/5 : ℝ) (1/5 : ℝ) (-1/5 : ℝ) (24/5 : ℝ) ((7/4 : ℝ) ^ (4/5 : ℝ) * (5/2 : ℝ) ^ (-1/5 : ℝ)) ((5/2 : ℝ) ^ (6/5 : ℝ) * (7/4 : ℝ) ^ (-24/5 : ℝ))) 5 := by
+  have hγ₁ : 0 ≤ ((7/4 : ℝ) ^ (4/5 : ℝ) * (5/2 : ℝ) ^ (-1/5 : ℝ)) := by positivity
+  have hγ₂ : 0 ≤ ((5/2 : ℝ) ^ (6/5 : ℝ) * (7/4 : ℝ) ^ (-24/5 : ℝ)) := by positivity
+  have G₁ : (1564697681151/1000000000000 : ℝ) * (832553207401/1000000000000 : ℝ) ≤ ((7/4 : ℝ) ^ (4/5 : ℝ) * (5/2 : ℝ) ^ (-1/5 : ℝ)) := mul_le_mul
+    (rpow_ge_of_pow (4) 5 (x := (7/4 : ℝ)) (e := (4/5 : ℝ)) (L := (1564697681151/1000000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_ge_of_pow (-1) 5 (x := (5/2 : ℝ)) (e := (-1/5 : ℝ)) (L := (832553207401/1000000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (by norm_num) (by positivity)
+  have G₂ : (3002811084953/1000000000000 : ℝ) * (6814239071/100000000000 : ℝ) ≤ ((5/2 : ℝ) ^ (6/5 : ℝ) * (7/4 : ℝ) ^ (-24/5 : ℝ)) := mul_le_mul
+    (rpow_ge_of_pow (6) 5 (x := (5/2 : ℝ)) (e := (6/5 : ℝ)) (L := (3002811084953/1000000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_ge_of_pow (-24) 5 (x := (7/4 : ℝ)) (e := (-24/5 : ℝ)) (L := (6814239071/100000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (by norm_num) (by positivity)
+  have H₁ : ((7/4 : ℝ) ^ (4/5 : ℝ) * (5/2 : ℝ) ^ (-1/5 : ℝ)) ≤ (6112100317/3906250000 : ℝ) * (416276603701/500000000000 : ℝ) := mul_le_mul
+    (rpow_le_of_pow (4) 5 (x := (7/4 : ℝ)) (e := (4/5 : ℝ)) (U := (6112100317/3906250000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_le_of_pow (-1) 5 (x := (5/2 : ℝ)) (e := (-1/5 : ℝ)) (U := (416276603701/500000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (by positivity) (by norm_num)
+  have H₂ : ((5/2 : ℝ) ^ (6/5 : ℝ) * (7/4 : ℝ) ^ (-24/5 : ℝ)) ≤ (1501405542477/500000000000 : ℝ) * (68142390711/1000000000000 : ℝ) := mul_le_mul
+    (rpow_le_of_pow (6) 5 (x := (5/2 : ℝ)) (e := (6/5 : ℝ)) (U := (1501405542477/500000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_le_of_pow (-24) 5 (x := (7/4 : ℝ)) (e := (-24/5 : ℝ)) (U := (68142390711/1000000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (by positivity) (by norm_num)
+  have s0 : 0 < f (1/5 : ℝ) (1/5 : ℝ) (-1/5 : ℝ) (24/5 : ℝ) ((7/4 : ℝ) ^ (4/5 : ℝ) * (5/2 : ℝ) ^ (-1/5 : ℝ)) ((5/2 : ℝ) ^ (6/5 : ℝ) * (7/4 : ℝ) ^ (-24/5 : ℝ)) (1/100 : ℝ) := f_pos_of_bounds G₁ G₂ (by norm_num) (by norm_num)
+    (rpow_ge_of_pow (1) 5 (x := (1/100 : ℝ)) (e := (1/5 : ℝ)) (L := (398107170553/1000000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_ge_of_pow (1) 5 (x := (1 - (1/100 : ℝ))) (e := (1/5 : ℝ)) (L := (997991951661/1000000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_ge_of_pow (-1) 5 (x := (1/100 : ℝ)) (e := (-1/5 : ℝ)) (L := (2511886431509/1000000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_ge_of_pow (24) 5 (x := (1 - (1/100 : ℝ))) (e := (24/5 : ℝ)) (L := (476451763121/500000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have s1 : f (1/5 : ℝ) (1/5 : ℝ) (-1/5 : ℝ) (24/5 : ℝ) ((7/4 : ℝ) ^ (4/5 : ℝ) * (5/2 : ℝ) ^ (-1/5 : ℝ)) ((5/2 : ℝ) ^ (6/5 : ℝ) * (7/4 : ℝ) ^ (-24/5 : ℝ)) (1/25 : ℝ) < 0 := f_neg_of_bounds H₁ H₂ hγ₁ hγ₂ (by norm_num) (by norm_num)
+    (rpow_le_of_pow (1) 5 (x := (1/25 : ℝ)) (e := (1/5 : ℝ)) (U := (525305560881/1000000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_le_of_pow (1) 5 (x := (1 - (1/25 : ℝ))) (e := (1/5 : ℝ)) (U := (991868839283/1000000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_le_of_pow (-1) 5 (x := (1/25 : ℝ)) (e := (-1/5 : ℝ)) (U := (475913484679/250000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_le_of_pow (24) 5 (x := (1 - (1/25 : ℝ))) (e := (24/5 : ℝ)) (U := (822056974983/1000000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (by norm_num)
+  have s2 : 0 < f (1/5 : ℝ) (1/5 : ℝ) (-1/5 : ℝ) (24/5 : ℝ) ((7/4 : ℝ) ^ (4/5 : ℝ) * (5/2 : ℝ) ^ (-1/5 : ℝ)) ((5/2 : ℝ) ^ (6/5 : ℝ) * (7/4 : ℝ) ^ (-24/5 : ℝ)) (1/10 : ℝ) := f_pos_of_bounds G₁ G₂ (by norm_num) (by norm_num)
+    (rpow_ge_of_pow (1) 5 (x := (1/10 : ℝ)) (e := (1/5 : ℝ)) (L := (3943483403/6250000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_ge_of_pow (1) 5 (x := (1 - (1/10 : ℝ))) (e := (1/5 : ℝ)) (L := (24478709059/25000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_ge_of_pow (-1) 5 (x := (1/10 : ℝ)) (e := (-1/5 : ℝ)) (L := (1584893192461/1000000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_ge_of_pow (24) 5 (x := (1 - (1/10 : ℝ))) (e := (24/5 : ℝ)) (L := (603064890571/1000000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have s3 : f (1/5 : ℝ) (1/5 : ℝ) (-1/5 : ℝ) (24/5 : ℝ) ((7/4 : ℝ) ^ (4/5 : ℝ) * (5/2 : ℝ) ^ (-1/5 : ℝ)) ((5/2 : ℝ) ^ (6/5 : ℝ) * (7/4 : ℝ) ^ (-24/5 : ℝ)) (1/5 : ℝ) < 0 := f_neg_of_bounds H₁ H₂ hγ₁ hγ₂ (by norm_num) (by norm_num)
+    (rpow_le_of_pow (1) 5 (x := (1/5 : ℝ)) (e := (1/5 : ℝ)) (U := (362389831839/500000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_le_of_pow (1) 5 (x := (1 - (1/5 : ℝ))) (e := (1/5 : ℝ)) (U := (956352499791/1000000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_le_of_pow (-1) 5 (x := (1/5 : ℝ)) (e := (-1/5 : ℝ)) (U := (689864830731/500000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_le_of_pow (24) 5 (x := (1 - (1/5 : ℝ))) (e := (24/5 : ℝ)) (U := (171317584297/500000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (by norm_num)
+  have s4 : 0 < f (1/5 : ℝ) (1/5 : ℝ) (-1/5 : ℝ) (24/5 : ℝ) ((7/4 : ℝ) ^ (4/5 : ℝ) * (5/2 : ℝ) ^ (-1/5 : ℝ)) ((5/2 : ℝ) ^ (6/5 : ℝ) * (7/4 : ℝ) ^ (-24/5 : ℝ)) (1/3 : ℝ) := f_pos_of_bounds G₁ G₂ (by norm_num) (by norm_num)
+    (rpow_ge_of_pow (1) 5 (x := (1/3 : ℝ)) (e := (1/5 : ℝ)) (L := (5017134761/6250000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_ge_of_pow (1) 5 (x := (1 - (1/3 : ℝ))) (e := (1/5 : ℝ)) (L := (922107911481/1000000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_ge_of_pow (-1) 5 (x := (1/3 : ℝ)) (e := (-1/5 : ℝ)) (L := (249146187923/200000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_ge_of_pow (24) 5 (x := (1 - (1/3 : ℝ))) (e := (24/5 : ℝ)) (L := (142811097441/1000000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have s5 : f (1/5 : ℝ) (1/5 : ℝ) (-1/5 : ℝ) (24/5 : ℝ) ((7/4 : ℝ) ^ (4/5 : ℝ) * (5/2 : ℝ) ^ (-1/5 : ℝ)) ((5/2 : ℝ) ^ (6/5 : ℝ) * (7/4 : ℝ) ^ (-24/5 : ℝ)) (1/2 : ℝ) < 0 := f_neg_of_bounds H₁ H₂ hγ₁ hγ₂ (by norm_num) (by norm_num)
+    (rpow_le_of_pow (1) 5 (x := (1/2 : ℝ)) (e := (1/5 : ℝ)) (U := (870550563297/1000000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_le_of_pow (1) 5 (x := (1 - (1/2 : ℝ))) (e := (1/5 : ℝ)) (U := (870550563297/1000000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_le_of_pow (-1) 5 (x := (1/2 : ℝ)) (e := (-1/5 : ℝ)) (U := (574349177499/500000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+    (rpow_le_of_pow (24) 5 (x := (1 - (1/2 : ℝ))) (e := (24/5 : ℝ)) (U := (17948411797/500000000000 : ℝ)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
     (by norm_num)
   refine zerosGE_of_signs ![(1/100 : ℝ), (1/25 : ℝ), (1/10 : ℝ), (1/5 : ℝ), (1/3 : ℝ), (1/2 : ℝ)] ?_ ?_ ?_ (continuousOn_f _ _ _ _ _ _) ?_
   · exact Fin.strictMono_iff_lt_succ.mpr (by intro i; fin_cases i <;> norm_num)

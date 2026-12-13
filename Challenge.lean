@@ -28,12 +28,12 @@ theorem two_trinomials (k a b l p q : Fin 3 → ℝ) (hk : ∀ i, k i ≠ 0) (hl
       ∑ i, l i * z.1 ^ p i * z.2 ^ q i = 0}.encard ≤ 5 := by
   sorry
 
-/-- **The bound five is attained.** The system `x⁵/y + a y = 1`, `y⁵/x + a x = 1` with
-`a = 1.392` has exactly five positive solutions. -/
+/-- **The bound five is attained, already in degree five:** the polynomial system
+`10 x⁵ + 7 y² - 4 y = 0`, `10 y⁵ + 7 x² - 4 x = 0` has exactly five solutions with `x > 0` and
+`y > 0`. (Here `x ^ 5` is the ordinary power with a natural-number exponent.) -/
 theorem five_solutions :
-    {z : ℝ × ℝ | 0 < z.1 ∧ 0 < z.2 ∧
-      z.1 ^ (5 : ℝ) * z.2 ^ (-1 : ℝ) + 174 / 125 * z.2 = 1 ∧
-      z.2 ^ (5 : ℝ) * z.1 ^ (-1 : ℝ) + 174 / 125 * z.1 = 1}.encard = 5 := by
+    {z : ℝ × ℝ | 0 < z.1 ∧ 0 < z.2 ∧ 10 * z.1 ^ 5 + 7 * z.2 ^ 2 - 4 * z.2 = 0 ∧
+      10 * z.2 ^ 5 + 7 * z.1 ^ 2 - 4 * z.1 = 0}.encard = 5 := by
   sorry
 
 /-- **When five solutions are impossible (row (g) of the table).** After solving the first

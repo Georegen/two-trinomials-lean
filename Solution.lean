@@ -29,18 +29,9 @@ theorem two_trinomials (k a b l p q : Fin 3 → ℝ) (hk : ∀ i, k i ≠ 0) (hl
   exact two_trinomials_general (Trinomial.mk k a b) (Trinomial.mk l p q) hk hl hfin
 
 theorem five_solutions :
-    {z : ℝ × ℝ | 0 < z.1 ∧ 0 < z.2 ∧
-      z.1 ^ (5 : ℝ) * z.2 ^ (-1 : ℝ) + 174 / 125 * z.2 = 1 ∧
-      z.2 ^ (5 : ℝ) * z.1 ^ (-1 : ℝ) + 174 / 125 * z.1 = 1}.encard = 5 := by
-  rw [← paper_system_exactly_five]
-  congr 1
-  ext ⟨x, y⟩
-  simp only [Sol, mon, Set.mem_ofPred_eq, rpow_zero, rpow_one, one_mul, mul_one]
-  constructor
-  · rintro ⟨hx, hy, h1, h2⟩
-    exact ⟨hx, hy, by linarith, by linarith [mul_comm (y ^ (5 : ℝ)) (x ^ (-1 : ℝ))]⟩
-  · rintro ⟨hx, hy, h1, h2⟩
-    exact ⟨hx, hy, by linarith, by linarith [mul_comm (y ^ (5 : ℝ)) (x ^ (-1 : ℝ))]⟩
+    {z : ℝ × ℝ | 0 < z.1 ∧ 0 < z.2 ∧ 10 * z.1 ^ 5 + 7 * z.2 ^ 2 - 4 * z.2 = 0 ∧
+      10 * z.2 ^ 5 + 7 * z.1 ^ 2 - 4 * z.1 = 0}.encard = 5 := by
+  exact polynomial_system_exactly_five
 
 /-- The zero set of `f` is the solution set of the equation `... = 1`. -/
 theorem zeros_eq (α₁ β₁ α₂ β₂ γ₁ γ₂ : ℝ) :

@@ -16,8 +16,11 @@ in the proof assistant
    equations `k₀ x^{a₀} y^{b₀} + k₁ x^{a₁} y^{b₁} + k₂ x^{a₂} y^{b₂} = 0` and
    `l₀ x^{p₀} y^{q₀} + l₁ x^{p₁} y^{q₁} + l₂ x^{p₂} y^{q₂} = 0`, with nonzero real coefficients and
    real exponents, have at most five common solutions with `x, y > 0`, if they have finitely many.
-2. **Five is attained**: `x⁵/y + 1.392 y = 1`, `y⁵/x + 1.392 x = 1` has exactly five positive
-   solutions.
+2. **Five is attained, already in degree five**: the polynomial system
+   `10 x⁵ + 7 y² − 4 y = 0`, `10 y⁵ + 7 x² − 4 x = 0` has exactly five positive solutions
+   (`SignChar.polynomial_system_exactly_five`). The earlier system
+   `x⁵/y + 1.392 y = 1`, `y⁵/x + 1.392 x = 1` of the fewnomials paper of Müller and Regensburger
+   is also formalized (`SignChar.paper_system_five_solutions`).
 3. **Exact bounds for every sign pattern.** After solving the first equation, the second becomes
    `γ₁ t^{α₁}(1−t)^{β₁} + γ₂ t^{α₂}(1−t)^{β₂} = 1` on `0 < t < 1`. Its maximal number of solutions
    is determined for every combination of signs of `α₁, β₁, α₂, β₂` (Theorem 1 of the paper,
@@ -62,7 +65,7 @@ of Lean's logic are used (`propext`, `Classical.choice`, `Quot.sound`).
 | `TwoTrinomials/FiniteSlope.lean` | Proposition 5(a): the bound three for a hump with `β₁ ≥ 1` plus an increasing term; `prop_five_a` | Section 8 |
 | `TwoTrinomials/ZeroExponents.lean` | zero exponents; when `f` vanishes identically; `table_all` (Theorem 3) | Section 5 |
 | `TwoTrinomials/Examples.lean` | certified examples for every bound; `table_attained` (Theorem 2) | Section 7 |
-| `TwoTrinomials/System.lean` | the reduction from two trinomials; the dependent case; `two_trinomials_general` (Theorem 4); the system with five solutions | Sections 2, 6 |
+| `TwoTrinomials/System.lean` | the reduction from two trinomials; the dependent case; `two_trinomials_general` (Theorem 4); the systems with five solutions | Sections 2, 6 |
 | `Challenge.lean`, `Solution.lean`, `comparator.json` | the headline statements and their proofs, in the format of the [Palomar](https://github.com/PalomarRegistry) registry | |
 
 The variable `λ` of the paper is called `x` or `t` in Lean, because `λ` is a reserved word there.
@@ -86,11 +89,11 @@ The variable `λ` of the paper is called `x` or `t` in Lean, because `λ` is a r
 | Theorem 1 (the table) | `table`; rows: `zerosLE_both_increasing`, …, `zerosLE_hump_increasing_three` |
 | Proposition 5(a) | `prop_five_a`; `zerosLE_hump_increasing_three_finite_slope`, `zerosLE_hump_decreasing_three_finite_slope` |
 | proof of Proposition 5(a): `(1−λ)φ′ = ψ₀(u) + D(u)`, `u = (1−λ)/λ` | `ψ₀`, `D`, `one_sub_mul_φ'`, `D_neg`, `D_mono`, `ψ₀_lt`, `φ'_zeros_finite_slope` |
-| Theorem 2 (sharpness) | `table_attained`; `example_a`, …, `example_paper_five` |
+| Theorem 2 (sharpness) | `table_attained`; `example_a`, …, `example_paper_five`, `example_polynomial_five` |
 | Theorem 3 (zero exponents) | `table_all`, `f_vanishes_iff`, `zerosLE_hump_monotone_zero`, `example_g4_zero` |
 | the reduction from two trinomials | `first_sol`, `eq_sol`, `term_sol`, `reduction` |
 | Theorem 4 | `two_trinomials_general`, `two_trinomials`, `sol_le_four_dep` |
-| the system with five solutions | `paper_system_five`, `paper_system_exactly_five` |
+| the systems with five solutions | `polynomial_fSys`, `polynomial_system_exactly_five`; `paper_system_exactly_five`, `paper_system_five_solutions` |
 | sign changes give zeros; rational bounds for `x^{p/q}` | `zerosGE_of_signs`; `rpow_ge_of_pow`, `rpow_le_of_pow` |
 
 ## Building

@@ -7,8 +7,9 @@ project:
   description: >-
     Two trinomial equations in two variables with nonzero real coefficients and real exponents
     have at most five common positive solutions, if they have finitely many (Li, Rojas, Wang
-    2003). This project proves this theorem, and shows that five is attained by the system
-    x^5/y + 1.392 y = 1, y^5/x + 1.392 x = 1. The proof follows a new, elementary route: after
+    2003). This project proves this theorem, and shows that five is attained already by the
+    polynomial system 10 x^5 + 7 y^2 - 4 y = 0, 10 y^5 + 7 x^2 - 4 x = 0 (and by the earlier
+    system x^5/y + 1.392 y = 1, y^5/x + 1.392 x = 1). The proof follows a new, elementary route: after
     solving the first equation, the second becomes
     gamma_1 t^alpha_1 (1-t)^beta_1 + gamma_2 t^alpha_2 (1-t)^beta_2 = 1 on (0,1); comparing the two terms of the derivative by a logarithm leads to one
     cubic polynomial, and only its signs at a few points are used. The development determines
@@ -73,7 +74,7 @@ status:
     exact bounds for every sign pattern of the exponents (including zero exponents and the
     case where the equation holds identically), an example attaining every bound, the
     dependent case, the bound five for two arbitrary trinomial equations with finitely many
-    positive solutions, a system with exactly five positive solutions, and Proposition 5(a)
+    positive solutions, two systems with exactly five positive solutions, and Proposition 5(a)
     (at most three solutions for a hump plus an increasing term if alpha_2 + beta_2 <=
     alpha_1 + beta_1 or beta_1 >= 1). Not formalized: Proposition 5(b), (c) (when five
     solutions occur), the remark that in the infinite cases no solution is isolated (so the

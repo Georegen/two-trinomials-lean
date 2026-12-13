@@ -18,8 +18,10 @@ Section 2 of the paper.  A system of two trinomial equations, each written as
 * `two_trinomials`: at most five positive solutions, if finitely many (Theorem 4).
 * `Trinomial.normal`, `two_trinomials_general`: the same for two trinomial equations
   `∑ kᵢ x^{aᵢ} y^{bᵢ} = 0` with arbitrary nonzero real coefficients.
-* `paper_system_five`, `paper_system_exactly_five`: the system `x⁵/y + a y = 1`,
-  `y⁵/x + b x = 1`, `a = b = 1.392`, has exactly five positive solutions.
+* `polynomial_system_exactly_five`: the polynomial system `10 x⁵ + 7 y² - 4 y = 0`,
+  `10 y⁵ + 7 x² - 4 x = 0` has exactly five positive solutions.
+* `paper_system_five`, `paper_system_exactly_five`, `paper_system_five_solutions`: so has the
+  earlier system `x⁵/y + a y = 1`, `y⁵/x + b x = 1`, `a = b = 1.392`, of the fewnomials paper.
 -/
 
 open Real Set
@@ -600,7 +602,7 @@ theorem two_trinomials_general (P Q : Trinomial) (hP : ∀ i, P.k i ≠ 0) (hQ :
   rw [hS] at hfin ⊢
   exact two_trinomials hc₁ hc₂ hd₁ hd₂ hfin
 
-/-! ## The system with five positive solutions -/
+/-! ## Systems with five positive solutions -/
 
 /-- The reduced function of the system `x⁵/y + a y = 1`, `y⁵/x + b x = 1`, `a = b = 174/125`. -/
 theorem paper_fSys : fSys 5 (-1) 0 1 1 (174/125) 1 (-1) 5 (174/125) 1 0 =
@@ -639,5 +641,101 @@ theorem paper_system_exactly_five :
       (by rw [paper_fSys]; exact zerosLE_five hγ₁ hγ₂ hne)
   exact le_antisymm (by exact_mod_cast h5) paper_system_five
 
-end SignChar
+/-- The system of the fewnomials paper, written with real powers: `x⁵/y + a y = 1`,
+`y⁵/x + a x = 1` with `a = 174/125 = 1.392` has exactly five positive solutions. -/
+theorem paper_system_five_solutions :
+    {z : ℝ × ℝ | 0 < z.1 ∧ 0 < z.2 ∧
+      z.1 ^ (5 : ℝ) * z.2 ^ (-1 : ℝ) + 174 / 125 * z.2 = 1 ∧
+      z.2 ^ (5 : ℝ) * z.1 ^ (-1 : ℝ) + 174 / 125 * z.1 = 1}.encard = 5 := by
+  rw [← paper_system_exactly_five]
+  congr 1
+  ext ⟨x, y⟩
+  simp only [Sol, mon, Set.mem_ofPred_eq, rpow_zero, rpow_one, one_mul, mul_one]
+  constructor
+  · rintro ⟨hx, hy, h1, h2⟩
+    exact ⟨hx, hy, by linarith, by linarith [mul_comm (y ^ (5 : ℝ)) (x ^ (-1 : ℝ))]⟩
+  · rintro ⟨hx, hy, h1, h2⟩
+    exact ⟨hx, hy, by linarith, by linarith [mul_comm (y ^ (5 : ℝ)) (x ^ (-1 : ℝ))]⟩
 
+/-! ### A polynomial system of degree five
+
+For positive `x`, `y`, dividing `10 x⁵ + 7 y² - 4 y = 0` by `4 y` and `10 y⁵ + 7 x² - 4 x = 0`
+by `4 x` gives the system `c x⁵/y + a y = 1`, `c y⁵/x + a x = 1` with `c = 5/2`, `a = 7/4`. With
+`λ = c x⁵/y` the reduced function is
+`f = a^(4/5) c^(-1/5) s_(1/5,1/5) + c^(6/5) a^(-24/5) s_(-1/5,24/5) - 1`, with coefficients
+`≈ 1.30269` and `≈ 0.20462`, a hump plus a decreasing term (row (g) of the table, reflected);
+`example_polynomial_five` gives its five zeros. -/
+
+/-- For positive `y`, `c x⁵/y + a y = 1` with `c = 5/2`, `a = 7/4` is `10 x⁵ + 7 y² - 4 y = 0`. -/
+theorem polynomial_eq_iff {x y : ℝ} (hy : 0 < y) :
+    5/2 * mon 5 (-1) x y + 7/4 * mon 0 1 x y = 1 ↔ 10 * x ^ 5 + 7 * y ^ 2 - 4 * y = 0 := by
+  have h : 5/2 * mon 5 (-1) x y + 7/4 * mon 0 1 x y - 1 =
+      (10 * x ^ 5 + 7 * y ^ 2 - 4 * y) / (4 * y) := by
+    simp only [mon, rpow_neg_one, rpow_zero, rpow_one, one_mul]
+    rw [show (5 : ℝ) = ((5 : ℕ) : ℝ) by norm_num, rpow_natCast]
+    field_simp
+    ring
+  rw [← sub_eq_zero, h, div_eq_zero_iff]
+  simp [hy.ne']
+
+/-- The positive solutions of the polynomial system are those of
+`c x⁵/y + a y = 1`, `c y⁵/x + a x = 1`, `c = 5/2`, `a = 7/4`. -/
+theorem polynomial_system_eq_sol :
+    {z : ℝ × ℝ | 0 < z.1 ∧ 0 < z.2 ∧ 10 * z.1 ^ 5 + 7 * z.2 ^ 2 - 4 * z.2 = 0 ∧
+      10 * z.2 ^ 5 + 7 * z.1 ^ 2 - 4 * z.1 = 0} =
+    Sol 5 (-1) 0 1 (5/2) (7/4) (5/2) (-1) 5 (7/4) 1 0 := by
+  ext ⟨x, y⟩
+  have hm : ∀ a b, mon a b x y = mon b a y x := fun _ _ => mul_comm _ _
+  simp only [Sol, Set.mem_ofPred_eq, hm (-1) 5, hm 1 0]
+  constructor
+  · rintro ⟨hx, hy, h1, h2⟩
+    exact ⟨hx, hy, (polynomial_eq_iff hy).mpr h1, (polynomial_eq_iff hx).mpr h2⟩
+  · rintro ⟨hx, hy, h1, h2⟩
+    exact ⟨hx, hy, (polynomial_eq_iff hy).mp h1, (polynomial_eq_iff hx).mp h2⟩
+
+/-- The reduced function of the system `c x⁵/y + a y = 1`, `c y⁵/x + a x = 1`, `c = 5/2`,
+`a = 7/4`. -/
+theorem polynomial_fSys : fSys 5 (-1) 0 1 (5/2) (7/4) (5/2) (-1) 5 (7/4) 1 0 =
+    f (1/5 : ℝ) (1/5 : ℝ) (-1/5 : ℝ) (24/5 : ℝ) ((7/4 : ℝ) ^ (4/5 : ℝ) * (5/2 : ℝ) ^ (-1/5 : ℝ))
+      ((5/2 : ℝ) ^ (6/5 : ℝ) * (7/4 : ℝ) ^ (-24/5 : ℝ)) := by
+  rw [f_swap]
+  have ha : (7/4 : ℝ) ^ (4/5 : ℝ) = 7/4 * (7/4 : ℝ) ^ (-1/5 : ℝ) := by
+    rw [show (4/5 : ℝ) = 1 + -1/5 by norm_num, rpow_add (by norm_num), rpow_one]
+  have hc : (5/2 : ℝ) ^ (6/5 : ℝ) = 5/2 * (5/2 : ℝ) ^ (1/5 : ℝ) := by
+    rw [show (6/5 : ℝ) = 1 + 1/5 by norm_num, rpow_add (by norm_num), rpow_one]
+  rw [ha, hc]
+  simp only [fSys, coef, expα, expβ]
+  norm_num
+  ring_nf
+
+/-- The polynomial system has at least five positive solutions. -/
+theorem polynomial_system_five :
+    5 ≤ (Sol 5 (-1) 0 1 (5/2) (7/4) (5/2) (-1) 5 (7/4) 1 0).encard := by
+  obtain ⟨t, ht, hz⟩ := example_polynomial_five
+  rw [encard_sol (by norm_num) (by norm_num) (by norm_num), polynomial_fSys]
+  calc (5 : ℕ∞) = (t : Set ℝ).encard := by rw [encard_coe_eq_coe_finsetCard, ht]; rfl
+    _ ≤ _ := encard_le_encard fun x hx => hz x hx
+
+/-- **Five positive solutions in degree five.** The system `10 x⁵ + 7 y² - 4 y = 0`,
+`10 y⁵ + 7 x² - 4 x = 0` has exactly five positive solutions: at least five by
+`polynomial_system_five`, and at most five since its reduced function does not vanish
+identically (`f_vanishes_iff`). -/
+theorem polynomial_system_exactly_five :
+    {z : ℝ × ℝ | 0 < z.1 ∧ 0 < z.2 ∧ 10 * z.1 ^ 5 + 7 * z.2 ^ 2 - 4 * z.2 = 0 ∧
+      10 * z.2 ^ 5 + 7 * z.1 ^ 2 - 4 * z.1 = 0}.encard = 5 := by
+  rw [polynomial_system_eq_sol]
+  have hγ₁ : 0 < (7/4 : ℝ) ^ (4/5 : ℝ) * (5/2 : ℝ) ^ (-1/5 : ℝ) := by positivity
+  have hγ₂ : 0 < (5/2 : ℝ) ^ (6/5 : ℝ) * (7/4 : ℝ) ^ (-24/5 : ℝ) := by positivity
+  have hne : ∃ x, 0 < x ∧ x < 1 ∧ f (1/5 : ℝ) (1/5 : ℝ) (-1/5 : ℝ) (24/5 : ℝ)
+      ((7/4 : ℝ) ^ (4/5 : ℝ) * (5/2 : ℝ) ^ (-1/5 : ℝ))
+      ((5/2 : ℝ) ^ (6/5 : ℝ) * (7/4 : ℝ) ^ (-24/5 : ℝ)) x ≠ 0 := by
+    by_contra h
+    push Not at h
+    have := ((f_vanishes_iff (by norm_num) (by norm_num) hγ₁ hγ₂).mp h).1
+    norm_num at this
+  have h5 : (Sol 5 (-1) 0 1 (5/2) (7/4) (5/2) (-1) 5 (7/4) 1 0).encard ≤ ((5 : ℕ) : ℕ∞) :=
+    encard_sol_le (by norm_num) (by norm_num) (by norm_num)
+      (by rw [polynomial_fSys]; exact zerosLE_five hγ₁ hγ₂ hne)
+  exact le_antisymm (by exact_mod_cast h5) polynomial_system_five
+
+end SignChar

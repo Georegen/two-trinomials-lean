@@ -61,7 +61,7 @@ automation:
       tool_setup: "Lean 4 and Mathlib, local builds; the authors directed the work"
   notes: >-
     The Lean code was written with the AI assistant Claude in Claude Code, directed by the
-    authors; every file is checked by Lean. The authors checked that the four statements in
+    authors; every file is checked by Lean. The authors checked that the twelve statements in
     Challenge.lean match the theorems of the paper, and an independent AI review (Claude Fable)
     compared all statements and definitions with the paper.
 

@@ -14,7 +14,7 @@ Section 2 of the paper.  A system of two trinomial equations, each written as
   `λ = c₁ x^{a₁} y^{b₁}` is a bijection from the positive solutions onto the zeros of `f` in
   `(0,1)`, so every bound of the table is a bound for the system (`encard_sol_le`).
 * `sol_le_four_dep`: if the exponent vectors of both equations are dependent, there are at
-  most four positive solutions, or infinitely many (Section 6 of the paper).
+  most four positive solutions, or infinitely many (Section 7 of the paper).
 * `two_trinomials`: at most five positive solutions, if finitely many (Theorem 4).
 * `Trinomial.normal`, `two_trinomials_general`: the same for two trinomial equations
   `∑ kᵢ x^{aᵢ} y^{bᵢ} = 0` with arbitrary nonzero real coefficients.

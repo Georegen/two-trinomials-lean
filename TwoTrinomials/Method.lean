@@ -7,7 +7,7 @@ public import Mathlib
 /-!
 # Two trinomials: sums of two sign-characteristic functions
 
-This file and the six files below formalize the paper "Two trinomials revisited: exact
+This file and the ten other files listed below formalize the paper "Two trinomials revisited: exact
 bounds for every sign pattern of the exponents, formally verified"
 (preprint in preparation).  The notation follows the paper, except that the
 variable is called `x` (the paper writes `λ`, which is reserved in Lean).
@@ -33,6 +33,11 @@ variable is called `x` (the paper writes `λ`, which is reserved in Lean).
   and the bound five for the system as `SignChar.two_trinomials`.
 * `ExactMaximum.lean`: Proposition 5(b), necessity, as `SignChar.prop_five_b_necessity`; the
   upper bound of Theorem A (`r` counts sign changes of `N`); limits of `φ`.
+* `Attainment.lean`: zeros from alternating signs; attainment in rows (c) and (d) with `δ ≥ 0`.
+* `Shapes.lean`: limits of `F_c`, attainment in all rows, Proposition 5(b) as
+  `SignChar.prop_five_b`.
+* `InfiniteSlope.lean`: Proposition 5(c) as `SignChar.prop_five_c`.
+* `TheoremA.lean`: Theorem A with sign chains as `SignChar.theorem_A`.
 
 ## The method (Section 3 of the paper)
 

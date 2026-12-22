@@ -120,15 +120,15 @@ of Lean's logic are used (`propext`, `Classical.choice`, `Quot.sound`).
 |---|---|---|
 | `TwoTrinomials/Method.lean` | `s`, `f`, `ℓ`, the log-ratio `φ` and the cubic `N`; the method; rows (a), (b), (c), (d) with `δ ≥ 0`, (f) | Sections 2–4 |
 | `TwoTrinomials/Cubic.lean` | the cubic rule; rows (d) with `δ < 0`, (e), (g); the computable bound; `table` (Theorem 1) | Sections 3–4 |
-| `TwoTrinomials/FiniteSlope.lean` | Proposition 5(a): the bound three for a hump with `β₁ ≥ 1` plus an increasing term; `prop_five_a` | Section 8 |
-| `TwoTrinomials/ZeroExponents.lean` | zero exponents; when `f` vanishes identically; `table_all` (Theorem 3) | Section 5 |
-| `TwoTrinomials/Examples.lean` | certified examples for every bound; `table_attained` (Theorem 2) | Section 7 |
-| `TwoTrinomials/ExactMaximum.lean` | Proposition 5(b), necessity; Theorem A, upper bound with sign changes; the identity for `F_c` and the limits of `φ` | Sections 4, 8 |
-| `TwoTrinomials/Attainment.lean` | Theorem A, attainment: level crossings, solutions of `φ = c`, one critical point; rows (c) and (d) with `δ ≥ 0` | Section 8 |
-| `TwoTrinomials/Shapes.lean` | limits of `F_c`; attainment from the shape of `F_c` in all rows; Proposition 5(b), sufficiency, and `prop_five_b` | Section 8 |
-| `TwoTrinomials/TheoremA.lean` | Theorem A as one statement with sign chains: the mixed set, chains, the upper bound and the attainment for all sign patterns; `theorem_A` | Sections 2, 8 |
-| `TwoTrinomials/InfiniteSlope.lean` | Proposition 5(c); `exists_five_iff` (5(a)–(c) together) | Section 8 |
-| `TwoTrinomials/System.lean` | the reduction from two trinomials; the dependent case; `two_trinomials_general` (Theorem 4); the systems with five solutions | Sections 2, 6 |
+| `TwoTrinomials/FiniteSlope.lean` | Proposition 5(a): the bound three for a hump with `β₁ ≥ 1` plus an increasing term; `prop_five_a` | Section 5 |
+| `TwoTrinomials/ZeroExponents.lean` | zero exponents; when `f` vanishes identically; `table_all` (Theorem 3) | Section 6 |
+| `TwoTrinomials/Examples.lean` | certified examples for every bound; `table_attained` (Theorem 2) | Section 8 |
+| `TwoTrinomials/ExactMaximum.lean` | Proposition 5(b), necessity; Theorem A, upper bound with sign changes; the identity for `F_c` and the limits of `φ` | Sections 3, 5 |
+| `TwoTrinomials/Attainment.lean` | Theorem A, attainment: level crossings, solutions of `φ = c`, one critical point; rows (c) and (d) with `δ ≥ 0` | Section 5 |
+| `TwoTrinomials/Shapes.lean` | limits of `F_c`; attainment from the shape of `F_c` in all rows; Proposition 5(b), sufficiency, and `prop_five_b` | Section 5 |
+| `TwoTrinomials/TheoremA.lean` | Theorem A as one statement with sign chains: the mixed set, chains, the upper bound and the attainment for all sign patterns; `theorem_A` | Sections 2, 5 |
+| `TwoTrinomials/InfiniteSlope.lean` | Proposition 5(c); `exists_five_iff` (5(a)–(c) together) | Section 5 |
+| `TwoTrinomials/System.lean` | the reduction from two trinomials; the dependent case; `two_trinomials_general` (Theorem 4); the systems with five solutions | Sections 2, 7 |
 | `Challenge.lean`, `Solution.lean`, `comparator.json` | the headline statements and their proofs, in the format of the [Palomar](https://github.com/PalomarRegistry) registry | |
 
 The variable `λ` of the paper is called `x` or `t` in Lean, because `λ` is a reserved word there.
@@ -206,7 +206,7 @@ upper bound for a system of fewnomials.
 ## How this was made
 
 The Lean code was written with the AI assistant Claude (Anthropic), used through Claude Code,
-under the direction of the authors; see Section 9 and the declaration on generative AI in the
+under the direction of the authors; see Section 10 and the declaration on generative AI in the
 paper. The proofs are
 checked by Lean independently of how they were produced.
 

@@ -10,8 +10,8 @@ public import TwoTrinomials.Examples
 Theorem A of the paper says that for nonzero exponents, if `ℓ₁` and `ℓ₂` have no common zero,
 `max_{γ₁,γ₂>0} Z(f) = 1 + k + r`, where `k ≤ 2` is the number of intervals of the mixed set and `r`
 the number of **sign changes** of the cubic `N` in the mixed set.  This file proves the upper
-bound of Theorem A, the necessity part of Proposition 5(b), and building blocks for the
-attainment part.
+bound of Theorem A with sign changes (Proposition 6 of the paper), the necessity part of
+Proposition 5(b), and the identity for `F_c'` used in the attainment part.
 
 **Idea.** On an interval of the mixed set, `ℓ₁ ℓ₂ < 0`, so `φ' = N/(λ(1-λ) ℓ₁ ℓ₂)` has the sign
 of `-N`.  Where `N` does not change sign, `φ` is monotone; two critical points of `f` there have
@@ -21,24 +21,18 @@ critical point, and `r` sign changes give at most `r + 1` critical points per in
 
 * **Proposition 5(b), necessity** (`prop_five_b_necessity`): for a hump plus an increasing term,
   five zeros of `f` force `σ₂ > σ₁` and three distinct zeros of `N` in `(λ₁*, 1)`.
-* **Theorem A, upper bound**: `N_eq_zero_of_crit_of_no_sign_change` (the key step),
-  `crit_zerosInLE_one_of_no_sign_change` (no sign change: at most one critical point),
-  `crit_zerosInLE_of_sign_changes` (`r` sign changes: at most `r + 1`), and
+* **Theorem A, upper bound** (Proposition 6): `N_eq_zero_of_crit_of_no_sign_change` (the key
+  step, also used by `chain_of_crit` in `TheoremA.lean`), `crit_zerosInLE_of_sign_changes` (`r` sign changes: at most `r + 1`), and
   `zerosLE_of_mixed_one_sign_changes`, `zerosLE_of_mixed_two_sign_changes`
   (`Z(f) ≤ 1 + k + r`).  "At most `r` sign changes in `(a,b)`" is expressed by cut points
   `a = t₀ < t₁ < ⋯ < t_{r+1} = b` such that `N ≥ 0` or `N ≤ 0` on each piece `(tᵢ, tᵢ₊₁)`.
   `exists_N_ne_zero`: `N` is not the zero polynomial if the mixed set is not empty.
-* **Building blocks for attainment**: `crit_eq_exp_sub`, the identity
-  `λ(1-λ) F_c' = s₂ ℓ₂ (e^c - e^φ)` on the mixed set, with `F_c = s₁ + e^c s₂`
-  (`crit 1 (e^c)` in Lean, and `crit_eq_mul` reduces to `γ₁ = 1`), so `F_c' > 0` iff `φ < c`
-  where `ℓ₁ < 0 < ℓ₂` (`crit_pos_iff`); the limits of `φ`:
-  `-∞` at a turning point of term 1 and `+∞` at one of term 2
-  (`tendsto_φ_turning_point₁`, `tendsto_φ_turning_point₂`), at `0` and `1`
-  (`tendsto_φ_zero_atBot`, `_atTop`, `tendsto_φ_one_atBot`, `_atTop`), and
-  `tendsto_φ_hump_increasing`: `φ → -∞` at both ends of `(λ₁*, 1)` for a hump plus an
-  increasing term.
+* **The identity for `F_c'`**: `crit_eq_exp_sub`, `λ(1-λ) F_c' = s₂ ℓ₂ (e^c - e^φ)` on the mixed
+  set, with `F_c = s₁ + e^c s₂` (`crit 1 (e^c)` in Lean), so `F_c' > 0` iff `φ < c` where
+  `ℓ₁ < 0 < ℓ₂` (`crit_pos_iff`).  (The paper writes it as `s₁ ℓ₁ (1 - e^{c-φ})`, the same
+  expression.)
 
-The tools for the attainment part of Theorem A, and its first cases, are in
+The level-crossing tool for the attainment part of Theorem A is in
 `TwoTrinomials/Attainment.lean`; the attainment in all rows and the sufficiency part of
 Proposition 5(b) are in `TwoTrinomials/Shapes.lean`.
 -/
@@ -205,18 +199,6 @@ theorem no_two_crit_of_no_sign_change (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂) 
   rcases hN with hN | hN
   · exact Or.inl fun y hy => hN y (hsub hy)
   · exact Or.inr fun y hy => hN y (hsub hy)
-
-/-- **Sign-change rule.** On an interval `(a,b)` of the mixed set on which `N` does not change
-sign (and `N` is not the zero polynomial), `f'` has at most one zero. -/
-theorem crit_zerosInLE_one_of_no_sign_change (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂) {a b : ℝ}
-    (ha : 0 ≤ a) (hb : b ≤ 1) (hmix : ∀ x, a < x → x < b → ℓ α₁ β₁ x * ℓ α₂ β₂ x < 0)
-    (hNz : ∃ x, N α₁ β₁ α₂ β₂ x ≠ 0)
-    (hN : (∀ x ∈ Ioo a b, 0 ≤ N α₁ β₁ α₂ β₂ x) ∨ (∀ x ∈ Ioo a b, N α₁ β₁ α₂ β₂ x ≤ 0)) :
-    ZerosInLE (crit α₁ β₁ α₂ β₂ γ₁ γ₂) a b 1 := by
-  apply zerosInLE_of_no_chain
-  intro e he hz
-  exact no_two_crit_of_no_sign_change hγ₁ hγ₂ ha hb hmix hNz hN (hz 0).1 (he (by decide))
-    (hz 1).2.1 (hz 0).1.le (hz 1).2.1.le (hz 0).2.2 (hz 1).2.2
 
 /-- A point of `(t 0, t (r+1))` lies in one of the closed pieces `[t i, t (i+1)]`. -/
 theorem exists_piece {r : ℕ} (t : Fin (r + 2) → ℝ) {x : ℝ} (h0 : t 0 < x)
@@ -386,13 +368,7 @@ theorem zerosLE_of_mixed_two_sign_changes (hα₁ : α₁ ≠ 0) (hβ₁ : β₁
     (crit_zerosInLE_of_sign_changes hγ₁ hγ₂ ha₂ hb₂ hm₂ hNz t₂ ht₂0 ht₂1 hN₂)
   rwa [show r₁ + 1 + (r₂ + 1) + 1 = 1 + 2 + (r₁ + r₂) by ring] at this
 
-/-! ## Building blocks for attainment: `F_c` and the limits of `φ` -/
-
-/-- `f = γ₁ F_c - 1` with `F_c = s₁ + e^c s₂` and `e^c = γ₂/γ₁`: only the ratio of the
-coefficients matters for the critical points, `crit γ₁ γ₂ = γ₁ · crit 1 (γ₂/γ₁)`. -/
-theorem crit_eq_mul (hγ₁ : 0 < γ₁) (x : ℝ) :
-    crit α₁ β₁ α₂ β₂ γ₁ γ₂ x = γ₁ * crit α₁ β₁ α₂ β₂ 1 (γ₂ / γ₁) x := by
-  simp only [crit]; field_simp
+/-! ## The identity for `F_c'` -/
 
 /-- `e^φ = s₁ |ℓ₁| / (s₂ |ℓ₂|)` on `(0,1)` where `ℓ₁ ℓ₂ ≠ 0`. -/
 theorem exp_φ {x : ℝ} (h0 : 0 < x) (h1 : x < 1) (hl₁ : ℓ α₁ β₁ x ≠ 0) (hl₂ : ℓ α₂ β₂ x ≠ 0) :
@@ -439,92 +415,6 @@ theorem crit_pos_iff (c : ℝ) {x : ℝ} (h0 : 0 < x) (h1 : x < 1) (hl₁ : ℓ 
   have hp : 0 < s α₂ β₂ x * ℓ α₂ β₂ x := mul_pos (s_pos α₂ β₂ h0 h1) hl₂
   rw [mul_pos_iff_of_pos_left hp, sub_pos, exp_lt_exp]
 
-theorem continuousAt_log_ℓ {α β x : ℝ} (h : ℓ α β x ≠ 0) :
-    ContinuousAt (fun y => log (ℓ α β y)) x := by
-  have : Continuous (ℓ α β) := by unfold ℓ; fun_prop
-  exact this.continuousAt.log h
-
-/-- `ℓ` tends to `0` from either side at its zero, if it is not constant. -/
-theorem tendsto_ℓ_nhdsNE {α β τ : ℝ} (hσ : α + β ≠ 0) (hτ : ℓ α β τ = 0) :
-    Tendsto (ℓ α β) (𝓝[≠] τ) (𝓝[≠] 0) := by
-  have hc : Continuous (ℓ α β) := by unfold ℓ; fun_prop
-  refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
-  · have := hc.continuousAt (x := τ)
-    rw [ContinuousAt, hτ] at this
-    exact this.mono_left nhdsWithin_le_nhds
-  · filter_upwards [self_mem_nhdsWithin] with x hx
-    have e := ℓ_sub α β x τ
-    rw [hτ, sub_zero] at e
-    rw [Set.mem_compl_singleton_iff, e]
-    exact mul_ne_zero hσ (sub_ne_zero.mpr (Ne.symm hx))
-
-/-- **`φ → -∞` at a turning point of term 1** (where `ℓ₁ = 0` and `ℓ₂ ≠ 0`). -/
-theorem tendsto_φ_turning_point₁ {τ : ℝ} (h0 : 0 < τ) (h1 : τ < 1) (hσ : α₁ + β₁ ≠ 0)
-    (hτ : ℓ α₁ β₁ τ = 0) (hl₂ : ℓ α₂ β₂ τ ≠ 0) :
-    Tendsto (φ α₁ β₁ α₂ β₂) (𝓝[≠] τ) atBot := by
-  have hA : ContinuousAt (fun x => (α₁ - α₂) * log x + (β₁ - β₂) * log (1 - x)
-      - log (ℓ α₂ β₂ x)) τ := by
-    have c1 : ContinuousAt log τ := continuousAt_log h0.ne'
-    have c2 : ContinuousAt (fun x => log (1 - x)) τ :=
-      (continuousAt_const.sub continuousAt_id).log (sub_pos.mpr h1).ne'
-    exact ((c1.const_mul _).add (c2.const_mul _)).sub (continuousAt_log_ℓ hl₂)
-  have hlog : Tendsto (fun x => log (ℓ α₁ β₁ x)) (𝓝[≠] τ) atBot :=
-    tendsto_log_nhdsNE_zero.comp (tendsto_ℓ_nhdsNE hσ hτ)
-  have := hlog.atBot_add (hA.tendsto.mono_left nhdsWithin_le_nhds)
-  refine this.congr fun x => ?_
-  simp only [φ]; ring
-
-/-- **`φ → +∞` at a turning point of term 2** (where `ℓ₂ = 0` and `ℓ₁ ≠ 0`). -/
-theorem tendsto_φ_turning_point₂ {τ : ℝ} (h0 : 0 < τ) (h1 : τ < 1) (hσ : α₂ + β₂ ≠ 0)
-    (hτ : ℓ α₂ β₂ τ = 0) (hl₁ : ℓ α₁ β₁ τ ≠ 0) :
-    Tendsto (φ α₁ β₁ α₂ β₂) (𝓝[≠] τ) atTop := by
-  have hA : ContinuousAt (fun x => (α₁ - α₂) * log x + (β₁ - β₂) * log (1 - x)
-      + log (ℓ α₁ β₁ x)) τ := by
-    have c1 : ContinuousAt log τ := continuousAt_log h0.ne'
-    have c2 : ContinuousAt (fun x => log (1 - x)) τ :=
-      (continuousAt_const.sub continuousAt_id).log (sub_pos.mpr h1).ne'
-    exact ((c1.const_mul _).add (c2.const_mul _)).add (continuousAt_log_ℓ hl₁)
-  have hlog : Tendsto (fun x => -log (ℓ α₂ β₂ x)) (𝓝[≠] τ) atTop :=
-    tendsto_neg_atBot_atTop.comp (tendsto_log_nhdsNE_zero.comp (tendsto_ℓ_nhdsNE hσ hτ))
-  have := hlog.atTop_add (hA.tendsto.mono_left nhdsWithin_le_nhds)
-  refine this.congr fun x => ?_
-  simp only [φ]; ring
-
-/-- The part of `φ` without `log λ` is continuous at `0` if `α₁, α₂ ≠ 0`. -/
-theorem continuousAt_φ_rest_zero (hα₁ : α₁ ≠ 0) (hα₂ : α₂ ≠ 0) :
-    ContinuousAt (fun x => (β₁ - β₂) * log (1 - x) + log (ℓ α₁ β₁ x) - log (ℓ α₂ β₂ x)) 0 := by
-  have c2 : ContinuousAt (fun x => log (1 - x)) 0 :=
-    (continuousAt_const.sub continuousAt_id).log (by norm_num)
-  have l1 : ℓ α₁ β₁ 0 ≠ 0 := by simp [ℓ, hα₁]
-  have l2 : ℓ α₂ β₂ 0 ≠ 0 := by simp [ℓ, hα₂]
-  exact ((c2.const_mul _).add (continuousAt_log_ℓ l1)).sub (continuousAt_log_ℓ l2)
-
-/-- The part of `φ` without `log (1-λ)` is continuous at `1` if `β₁, β₂ ≠ 0`. -/
-theorem continuousAt_φ_rest_one (hβ₁ : β₁ ≠ 0) (hβ₂ : β₂ ≠ 0) :
-    ContinuousAt (fun x => (α₁ - α₂) * log x + log (ℓ α₁ β₁ x) - log (ℓ α₂ β₂ x)) 1 := by
-  have c1 : ContinuousAt log 1 := continuousAt_log one_ne_zero
-  have l1 : ℓ α₁ β₁ 1 ≠ 0 := by simp [ℓ, hβ₁]
-  have l2 : ℓ α₂ β₂ 1 ≠ 0 := by simp [ℓ, hβ₂]
-  exact ((c1.const_mul _).add (continuousAt_log_ℓ l1)).sub (continuousAt_log_ℓ l2)
-
-/-- **`φ` at `0`**: `φ = (α₁-α₂) log λ + O(1)`, so `φ → -∞` if `α₁ > α₂` (and `+∞` if
-`α₁ < α₂`, `tendsto_φ_zero_atTop`).  The mixed set reaches `0` only if `α₁ α₂ < 0`. -/
-theorem tendsto_φ_zero_atBot (hα₁ : α₁ ≠ 0) (hα₂ : α₂ ≠ 0) (h : α₂ < α₁) :
-    Tendsto (φ α₁ β₁ α₂ β₂) (𝓝[>] 0) atBot := by
-  have := (tendsto_log_nhdsGT_zero.const_mul_atBot (sub_pos.mpr h)).atBot_add
-    ((continuousAt_φ_rest_zero (β₁ := β₁) (β₂ := β₂) hα₁ hα₂).tendsto.mono_left
-      nhdsWithin_le_nhds)
-  refine this.congr fun x => ?_
-  simp only [φ]; ring
-
-theorem tendsto_φ_zero_atTop (hα₁ : α₁ ≠ 0) (hα₂ : α₂ ≠ 0) (h : α₁ < α₂) :
-    Tendsto (φ α₁ β₁ α₂ β₂) (𝓝[>] 0) atTop := by
-  have := (tendsto_log_nhdsGT_zero.const_mul_atBot_of_neg (sub_neg.mpr h)).atTop_add
-    ((continuousAt_φ_rest_zero (β₁ := β₁) (β₂ := β₂) hα₁ hα₂).tendsto.mono_left
-      nhdsWithin_le_nhds)
-  refine this.congr fun x => ?_
-  simp only [φ]; ring
-
 /-- `1 - λ → 0⁺` for `λ → 1⁻`. -/
 theorem tendsto_one_sub_nhdsLT_one : Tendsto (fun x : ℝ => 1 - x) (𝓝[<] 1) (𝓝[>] 0) := by
   refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
@@ -534,36 +424,5 @@ theorem tendsto_one_sub_nhdsLT_one : Tendsto (fun x : ℝ => 1 - x) (𝓝[<] 1) 
     exact this.mono_left nhdsWithin_le_nhds
   · filter_upwards [self_mem_nhdsWithin] with x hx
     exact sub_pos.mpr hx
-
-/-- **`φ` at `1`**: `φ = (β₁-β₂) log (1-λ) + O(1)`, so `φ → -∞` if `β₁ > β₂` (and `+∞` if
-`β₁ < β₂`, `tendsto_φ_one_atTop`). -/
-theorem tendsto_φ_one_atBot (hβ₁ : β₁ ≠ 0) (hβ₂ : β₂ ≠ 0) (h : β₂ < β₁) :
-    Tendsto (φ α₁ β₁ α₂ β₂) (𝓝[<] 1) atBot := by
-  have := ((tendsto_log_nhdsGT_zero.comp tendsto_one_sub_nhdsLT_one).const_mul_atBot
-    (sub_pos.mpr h)).atBot_add
-    ((continuousAt_φ_rest_one (α₁ := α₁) (α₂ := α₂) hβ₁ hβ₂).tendsto.mono_left
-      nhdsWithin_le_nhds)
-  refine this.congr fun x => ?_
-  simp only [φ, Function.comp]; ring
-
-theorem tendsto_φ_one_atTop (hβ₁ : β₁ ≠ 0) (hβ₂ : β₂ ≠ 0) (h : β₁ < β₂) :
-    Tendsto (φ α₁ β₁ α₂ β₂) (𝓝[<] 1) atTop := by
-  have := ((tendsto_log_nhdsGT_zero.comp tendsto_one_sub_nhdsLT_one).const_mul_atBot_of_neg
-    (sub_neg.mpr h)).atTop_add
-    ((continuousAt_φ_rest_one (α₁ := α₁) (α₂ := α₂) hβ₁ hβ₂).tendsto.mono_left
-      nhdsWithin_le_nhds)
-  refine this.congr fun x => ?_
-  simp only [φ, Function.comp]; ring
-
-/-- **Hump plus increasing term**: `φ → -∞` at both ends of the mixed set `(λ₁*, 1)` (proof of
-Proposition 5(b)). -/
-theorem tendsto_φ_hump_increasing (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁) (hα₂ : 0 < α₂) (hβ₂ : β₂ < 0) :
-    Tendsto (φ α₁ β₁ α₂ β₂) (𝓝[>] (α₁ / (α₁ + β₁))) atBot ∧
-      Tendsto (φ α₁ β₁ α₂ β₂) (𝓝[<] 1) atBot := by
-  obtain ⟨t0, t1, tl⟩ := turning_point hα₁ hβ₁
-  refine ⟨?_, tendsto_φ_one_atBot hβ₁.ne' hβ₂.ne (by linarith)⟩
-  exact (tendsto_φ_turning_point₁ t0 t1 (by linarith) tl
-    (ℓ_pos_of_increasing hα₂ hβ₂ t0 t1).ne').mono_left
-    (nhdsWithin_mono _ fun x hx => ne_of_gt hx)
 
 end SignChar

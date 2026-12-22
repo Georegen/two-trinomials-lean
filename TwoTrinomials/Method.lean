@@ -814,11 +814,5 @@ theorem zerosLE_hump_valley (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁) (hα₂ : 
   · exact (zerosLE_crit_hump_valley_of_zero hα₁ hβ₁ hα₂ hβ₂ hγ₁ hγ₂ h).f_of_crit
   · exact (zerosLE_crit_hump_valley_of_pos hα₁ hβ₁ hα₂ hβ₂ hγ₁ hγ₂ h).f_of_crit
 
-/-- Row (f) as a statement about the zero set: it has at most four elements. -/
-theorem encard_zeros_hump_valley_le_four (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁) (hα₂ : α₂ < 0)
-    (hβ₂ : β₂ < 0) (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂) :
-    {x : ℝ | 0 < x ∧ x < 1 ∧ f α₁ β₁ α₂ β₂ γ₁ γ₂ x = 0}.encard ≤ 4 :=
-  (zerosLE_hump_valley hα₁ hβ₁ hα₂ hβ₂ hγ₁ hγ₂).encard_le
-
 end SignChar
 

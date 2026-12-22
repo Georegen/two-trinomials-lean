@@ -78,31 +78,6 @@ theorem rpow_le_of_pow {x U e : ℝ} (p : ℤ) (q : ℕ) (hx : 0 < x) (hq : 0 < 
     (hU : 0 ≤ U) (h : x ^ p ≤ U ^ q) : x ^ e ≤ U :=
   le_of_pow_le_pow_left₀ hq.ne' hU (by rw [rpow_pow_eq p q hx he]; exact h)
 
-/-- Lower bounds for the four powers give `f > 0`. -/
-theorem f_pos_of_lower {α₁ β₁ α₂ β₂ γ₁ γ₂ x L₁ M₁ L₂ M₂ : ℝ} (hγ₁ : 0 ≤ γ₁) (hγ₂ : 0 ≤ γ₂)
-    (h₁ : L₁ ≤ x ^ α₁) (h₂ : M₁ ≤ (1 - x) ^ β₁) (h₃ : L₂ ≤ x ^ α₂) (h₄ : M₂ ≤ (1 - x) ^ β₂)
-    (p₁ : 0 ≤ L₁) (p₂ : 0 ≤ M₁) (p₃ : 0 ≤ L₂) (p₄ : 0 ≤ M₂)
-    (h : 1 < γ₁ * L₁ * M₁ + γ₂ * L₂ * M₂) : 0 < f α₁ β₁ α₂ β₂ γ₁ γ₂ x := by
-  have t1 : γ₁ * L₁ * M₁ ≤ γ₁ * s α₁ β₁ x := by
-    rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (mul_le_mul h₁ h₂ p₂ (p₁.trans h₁)) hγ₁
-  have t2 : γ₂ * L₂ * M₂ ≤ γ₂ * s α₂ β₂ x := by
-    rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (mul_le_mul h₃ h₄ p₄ (p₃.trans h₃)) hγ₂
-  simp only [f]; linarith
-
-/-- Upper bounds for the four powers give `f < 0`. -/
-theorem f_neg_of_upper {α₁ β₁ α₂ β₂ γ₁ γ₂ x U₁ V₁ U₂ V₂ : ℝ} (hγ₁ : 0 ≤ γ₁) (hγ₂ : 0 ≤ γ₂)
-    (hx0 : 0 < x) (hx1 : x < 1)
-    (h₁ : x ^ α₁ ≤ U₁) (h₂ : (1 - x) ^ β₁ ≤ V₁) (h₃ : x ^ α₂ ≤ U₂) (h₄ : (1 - x) ^ β₂ ≤ V₂)
-    (h : γ₁ * U₁ * V₁ + γ₂ * U₂ * V₂ < 1) : f α₁ β₁ α₂ β₂ γ₁ γ₂ x < 0 := by
-  have hy : 0 ≤ 1 - x := by linarith
-  have t1 : γ₁ * s α₁ β₁ x ≤ γ₁ * U₁ * V₁ := by
-    rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (mul_le_mul h₁ h₂
-      (Real.rpow_nonneg hy β₁) ((Real.rpow_nonneg hx0.le α₁).trans h₁)) hγ₁
-  have t2 : γ₂ * s α₂ β₂ x ≤ γ₂ * U₂ * V₂ := by
-    rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (mul_le_mul h₃ h₄
-      (Real.rpow_nonneg hy β₂) ((Real.rpow_nonneg hx0.le α₂).trans h₃)) hγ₂
-  simp only [f]; linarith
-
 /-- Lower bounds for the coefficients and the four powers give `f > 0`. -/
 theorem f_pos_of_bounds {α₁ β₁ α₂ β₂ γ₁ γ₂ x G₁ G₂ L₁ M₁ L₂ M₂ : ℝ}
     (hG₁ : G₁ ≤ γ₁) (hG₂ : G₂ ≤ γ₂) (pG₁ : 0 ≤ G₁) (pG₂ : 0 ≤ G₂)
@@ -447,7 +422,6 @@ theorem example_g4_zero : ZerosGE (f (1/3 : ℝ) (1/3 : ℝ) (22 : ℝ) (0 : ℝ
   · norm_num
   intro i; fin_cases i
   exacts [mul_neg_of_neg_of_pos s0 s1, mul_neg_of_pos_of_neg s1 s2, mul_neg_of_neg_of_pos s2 s3, mul_neg_of_pos_of_neg s3 s4]
-
 
 /-- **The bounds of the table are attained** (Theorem 2 of the paper): for every row there are
 exponents of that row and positive coefficients such that `f` has as many zeros in `(0,1)` as the

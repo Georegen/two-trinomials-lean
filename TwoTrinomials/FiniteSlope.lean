@@ -17,18 +17,17 @@ slope at that end.
 **Idea of the proof.** All critical points of `f` lie in the mixed set `J = (λ₁*, 1)`, where
 the hump falls and the increasing term rises.  By Rolle's theorem for `φ`, between two
 critical points `φ'` has a zero, so it suffices that `φ'` has at most one zero in `J`; then `f'`
-has at most two zeros and `Z(f) ≤ 3`.  With `u = (1-x)/x`, which maps `J` decreasingly onto
+has at most two zeros and `Z(f) ≤ 3`.  With `u = (1-x)/x` (`θ` in the paper), which maps `J` decreasingly onto
 `(0, β₁/α₁)`,
-`(1-x) φ'(x) = ψ₀(u) + D(u)` (`one_sub_mul_φ'`), where
+`(1-x) φ'(x) = ψ₀(u) + χ(u)` (`one_sub_mul_φ'`), where
 * `ψ₀(u) = 1 - β₁ + (α₁-α₂) u + σ₁ u/(β₁ - α₁ u)` is convex, with `ψ₀(0) = 1 - β₁ ≤ 0`;
-* `D(u) = β₂ + β₂/α₂ + (σ₂ β₂/α₂)/(α₂ u - β₂)` is negative and increasing if `σ₂ ≥ 0`
-  (`D_neg`, `D_mono`).
-At a zero `b` of the sum, `ψ₀(b) = -D(b) > 0 ≥ ψ₀(0)`, so by convexity `ψ₀` is strictly
+* `χ(u) = β₂ + β₂/α₂ + (σ₂ β₂/α₂)/(α₂ u - β₂)` is negative and increasing if `σ₂ ≥ 0`
+  (`χ_neg`, `χ_mono`).
+At a zero `b` of the sum, `ψ₀(b) = -χ(b) > 0 ≥ ψ₀(0)`, so by convexity `ψ₀` is strictly
 increasing after `b` (`ψ₀_lt`, the chord inequality written out for this `ψ₀`), and so is the
 sum.  Hence the sum has no second zero `a > b` (`φ'_zeros_finite_slope`).
 
-The paper argues with the smallest zero of the sum; here two zeros are compared directly,
-which is the same argument.  The case `σ₂ ≤ σ₁` is taken from `Cubic.lean`; otherwise
+As in the paper, two zeros are compared directly.  The case `σ₂ ≤ σ₁` is taken from `Cubic.lean`; otherwise
 `σ₂ > σ₁ > 0`, and only `σ₂ ≥ 0` is used.
 
 * `zerosLE_crit_hump_increasing_finite_slope`: at most two critical points;
@@ -47,17 +46,17 @@ variable `u = (1-x)/x`. -/
 noncomputable def ψ₀ (α₁ β₁ α₂ u : ℝ) : ℝ :=
   1 - β₁ + (α₁ - α₂) * u + (α₁ + β₁) * u / (β₁ - α₁ * u)
 
-/-- `D(u) = β₂ + β₂/α₂ + (σ₂ β₂/α₂)/(α₂ u - β₂)`, the increasing part of `(1-x) φ'` in the
+/-- `χ(u) = β₂ + β₂/α₂ + (σ₂ β₂/α₂)/(α₂ u - β₂)`, the increasing part of `(1-x) φ'` in the
 variable `u = (1-x)/x`. -/
-noncomputable def D (α₂ β₂ u : ℝ) : ℝ :=
+noncomputable def χ (α₂ β₂ u : ℝ) : ℝ :=
   β₂ + β₂ / α₂ + (α₂ + β₂) * β₂ / α₂ / (α₂ * u - β₂)
 
 variable {α₁ β₁ α₂ β₂ γ₁ γ₂ : ℝ}
 
-/-- `(1-x) φ' = ψ₀(u) + D(u)` with `u = (1-x)/x`, wherever `ℓ₁ ℓ₂ ≠ 0`. -/
+/-- `(1-x) φ' = ψ₀(u) + χ(u)` with `u = (1-x)/x`, wherever `ℓ₁ ℓ₂ ≠ 0`. -/
 theorem one_sub_mul_φ' (hα₂ : α₂ ≠ 0) {x : ℝ} (h0 : 0 < x) (h1 : x < 1)
     (hl₁ : ℓ α₁ β₁ x ≠ 0) (hl₂ : ℓ α₂ β₂ x ≠ 0) :
-    (1 - x) * φ' α₁ β₁ α₂ β₂ x = ψ₀ α₁ β₁ α₂ ((1 - x) / x) + D α₂ β₂ ((1 - x) / x) := by
+    (1 - x) * φ' α₁ β₁ α₂ β₂ x = ψ₀ α₁ β₁ α₂ ((1 - x) / x) + χ α₂ β₂ ((1 - x) / x) := by
   have hx : x ≠ 0 := h0.ne'
   have h1' : (1 : ℝ) - x ≠ 0 := (sub_pos.mpr h1).ne'
   have e1 : β₁ - α₁ * ((1 - x) / x) = -ℓ α₁ β₁ x / x := by simp only [ℓ]; field_simp; ring
@@ -66,7 +65,7 @@ theorem one_sub_mul_φ' (hα₂ : α₂ ≠ 0) {x : ℝ} (h0 : 0 < x) (h1 : x < 
   have e3 : (α₁ * β₂ - α₂ * β₁) / (ℓ α₁ β₁ x * ℓ α₂ β₂ x)
       = -(α₁ + β₁) / ℓ α₁ β₁ x + (α₂ + β₂) / ℓ α₂ β₂ x := by
     rw [← ℓ_wronskian α₁ β₁ α₂ β₂ x]; field_simp
-  simp only [ψ₀, D, φ']
+  simp only [ψ₀, χ, φ']
   rw [e1, e2, e3]
   have hL₂ : ℓ α₂ β₂ x = α₂ * (1 - x) - β₂ * x := rfl
   generalize ℓ α₁ β₁ x = L₁ at hl₁ ⊢
@@ -79,26 +78,26 @@ theorem one_sub_mul_φ' (hα₂ : α₂ ≠ 0) {x : ℝ} (h0 : 0 < x) (h1 : x < 
 theorem ψ₀_zero (α₁ β₁ α₂ : ℝ) : ψ₀ α₁ β₁ α₂ 0 = 1 - β₁ := by
   simp [ψ₀]
 
-/-- `D < 0` for `u ≥ 0`, if `α₂ > 0 > β₂` and `σ₂ ≥ 0`. -/
-theorem D_neg (hα₂ : 0 < α₂) (hβ₂ : β₂ < 0) (hσ₂ : 0 ≤ α₂ + β₂) {u : ℝ} (hu : 0 ≤ u) :
-    D α₂ β₂ u < 0 := by
+/-- `χ < 0` for `u ≥ 0`, if `α₂ > 0 > β₂` and `σ₂ ≥ 0`. -/
+theorem χ_neg (hα₂ : 0 < α₂) (hβ₂ : β₂ < 0) (hσ₂ : 0 ≤ α₂ + β₂) {u : ℝ} (hu : 0 ≤ u) :
+    χ α₂ β₂ u < 0 := by
   have hP : 0 < α₂ * u - β₂ := by nlinarith
   have t2 : β₂ / α₂ < 0 := div_neg_of_neg_of_pos hβ₂ hα₂
   have t3 : (α₂ + β₂) * β₂ / α₂ / (α₂ * u - β₂) ≤ 0 :=
     div_nonpos_of_nonpos_of_nonneg
       (div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos hσ₂ hβ₂.le) hα₂.le) hP.le
-  simp only [D]
+  simp only [χ]
   linarith
 
-/-- `D` is increasing on `u ≥ 0`, if `α₂ > 0 > β₂` and `σ₂ ≥ 0`. -/
-theorem D_mono (hα₂ : 0 < α₂) (hβ₂ : β₂ < 0) (hσ₂ : 0 ≤ α₂ + β₂) {a b : ℝ} (hb : 0 ≤ b)
-    (hba : b ≤ a) : D α₂ β₂ b ≤ D α₂ β₂ a := by
+/-- `χ` is increasing on `u ≥ 0`, if `α₂ > 0 > β₂` and `σ₂ ≥ 0`. -/
+theorem χ_mono (hα₂ : 0 < α₂) (hβ₂ : β₂ < 0) (hσ₂ : 0 ≤ α₂ + β₂) {a b : ℝ} (hb : 0 ≤ b)
+    (hba : b ≤ a) : χ α₂ β₂ b ≤ χ α₂ β₂ a := by
   have hQ : 0 < α₂ * b - β₂ := by nlinarith
   have hPQ : α₂ * b - β₂ ≤ α₂ * a - β₂ := by nlinarith
   have hc : (α₂ + β₂) * β₂ / α₂ ≤ 0 :=
     div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos hσ₂ hβ₂.le) hα₂.le
   have h := mul_le_mul_of_nonpos_left (one_div_le_one_div_of_le hQ hPQ) hc
-  simp only [D, div_eq_mul_one_div ((α₂ + β₂) * β₂ / α₂)]
+  simp only [χ, div_eq_mul_one_div ((α₂ + β₂) * β₂ / α₂)]
   linarith
 
 /-- **`ψ₀` is strictly increasing after a point where it exceeds `ψ₀(0)`.**  This is the chord
@@ -136,7 +135,7 @@ theorem φ'_zeros_finite_slope (hα₁ : 0 < α₁) (hβ₁ : 1 ≤ β₁) (hα�
   have hz₂ : 0 < z₂ := h0.trans h12
   have hβ₁' : 0 < β₁ := by linarith
   have l₁₂ : ℓ α₁ β₁ z₂ < 0 := (ℓ_lt_of_sum_pos (add_pos hα₁ hβ₁') h12).trans hl₁
-  -- the zeros of `(1-x) φ' = ψ₀(u) + D(u)` in the variable `u = (1-x)/x`
+  -- the zeros of `(1-x) φ' = ψ₀(u) + χ(u)` in the variable `u = (1-x)/x`
   have ea := one_sub_mul_φ' (α₁ := α₁) (β₁ := β₁) (β₂ := β₂) hα₂.ne' h0 (h12.trans h1) hl₁.ne
     (ℓ_pos_of_increasing hα₂ hβ₂ h0 (h12.trans h1)).ne'
   have eb := one_sub_mul_φ' (α₁ := α₁) (β₁ := β₁) (β₂ := β₂) hα₂.ne' hz₂ h1 l₁₂.ne
@@ -151,11 +150,11 @@ theorem φ'_zeros_finite_slope (hα₁ : 0 < α₁) (hβ₁ : 1 ≤ β₁) (hα�
   have ha : α₁ * a < β₁ := by
     rw [ha_def, ← mul_div_assoc, div_lt_iff₀ h0]
     simp only [ℓ] at hl₁; linarith
-  -- at the zero `b`: `ψ₀(b) = -D(b) > 0 ≥ ψ₀(0)`
-  have hD := D_neg hα₂ hβ₂ hσ₂ hb.le (u := b)
+  -- at the zero `b`: `ψ₀(b) = -χ(b) > 0 ≥ ψ₀(0)`
+  have hD := χ_neg hα₂ hβ₂ hσ₂ hb.le (u := b)
   have hψ : ψ₀ α₁ β₁ α₂ 0 < ψ₀ α₁ β₁ α₂ b := by rw [ψ₀_zero]; linarith
   have := ψ₀_lt (α₂ := α₂) hα₁ hβ₁' hb hba ha hψ
-  have := D_mono hα₂ hβ₂ hσ₂ hb.le hba.le
+  have := χ_mono hα₂ hβ₂ hσ₂ hb.le hba.le
   linarith
 
 /-- **Hump and increasing term with `β₁ ≥ 1` and `σ₂ ≥ 0`: at most two critical points.**

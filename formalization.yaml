@@ -12,8 +12,12 @@ project:
     system x^5/y + 1.392 y = 1, y^5/x + 1.392 x = 1). The proof follows a new, elementary route: after
     solving the first equation, the second becomes
     gamma_1 t^alpha_1 (1-t)^beta_1 + gamma_2 t^alpha_2 (1-t)^beta_2 = 1 on (0,1); comparing the two terms of the derivative by a logarithm leads to one
-    cubic polynomial, and only its signs at a few points are used. The development determines
-    the maximal number of solutions for every sign pattern of the exponents; the advertised
+    cubic polynomial N, and only its signs at a few points are used. For given nonzero exponents
+    without a common turning point, the maximal number of solutions over all coefficients is
+    determined: it is 1 + k + r, where k is the number of intervals where one term rises and
+    the other falls and r the number of sign changes of N there (Theorem A, stated with sign
+    chains). The development also determines the maximal number of solutions for every sign
+    pattern of the exponents; the advertised
     statements include the general bound five for this one-variable equation and the new
     sharper condition that five solutions require alpha_2 + beta_2 > alpha_1 + beta_1 when the
     first term has an interior maximum and the second is increasing, and that they also require
@@ -76,7 +80,8 @@ status:
     equation holds identically, an example attaining every bound (Theorem 2, also as a headline
     statement with the exact number of solutions in every line of the table), the dependent case,
     the bound five for two arbitrary trinomial equations with finitely many positive solutions,
-    two systems with exactly five positive solutions, Theorem A (the exact maximum 1 + k + r) as
+    two systems with exactly five positive solutions, Proposition 6 (the upper bound 1 + k + r),
+    the maxima of Remark 1 and of the table of maxima by rows, Theorem A (the exact maximum 1 + k + r) as
     one statement, with the number k + r expressed as the length of a longest sign chain (points
     of the mixed set at which the cubic N alternates in sign within each interval of the mixed
     set), Proposition 5(a) (at most three solutions for a hump plus an increasing term if
@@ -86,8 +91,11 @@ status:
     increasing term exists), together: a hump plus a suitable increasing term has exactly five
     solutions for suitable coefficients if and only if beta_1 < 1. Not formalized: the remark
     that in the infinite cases no solution is isolated (so the bound also holds for isolated
-    solutions, as stated by Li, Rojas and Wang), and the symmetry obtained by solving the second
-    trinomial first.
+    solutions, as stated by Li, Rojas and Wang), the step "longest sign chain = k + r" that
+    links the Lean statement of Theorem A to the paper's formula, the symmetry obtained by
+    solving the second trinomial first, and the remarks and computations of the paper after the
+    proofs (the description of the exponents with five solutions, the algorithm for the
+    coefficients, the search for the simplest example, discriminants).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]

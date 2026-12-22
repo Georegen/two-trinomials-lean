@@ -19,21 +19,22 @@ given sign (`exists_F_gt`, `exists_F_lt`).  On the mixed set the sign of `F_c'` 
 between two values of `φ`.  No solutions of `φ = c` are needed, and for `r ≤ 2` no comparison
 of critical values:
 
-* `F_c` from `0` to `∞`: one zero; falling somewhere: three (`attain_one`, `attain_three`).
+* `F_c` from `0` to `∞`: one zero; falling somewhere: three (`attain_one`, `attain_three`,
+  and `attain_three'` for `F_c` from `∞` to `0`).
 * `F_c → ∞` at both ends: two zeros; rising at `y` and falling at a later `z`: four
   (`attain_two_top`, `attain_four_top`).  `F_c → 0` at both ends: two, resp. four zeros
   (`attain_two_zero`, `attain_four_zero`).
-* Rows: (a) `attain_both_increasing`, `attain_both_decreasing`; (b)–(d) `attain_two_of_unbounded`;
+* Rows: (a) `attain_both_increasing`; (b)–(d) `attain_two_of_unbounded`;
   (d) with `N < 0` somewhere (`r = 2`): `attain_decreasing_increasing_four`; (e)
   `attain_two_humps_two`, and with `N > 0` somewhere in the mixed set (`r = 2`):
   `attain_two_humps_four`; (f) `attain_hump_valley`; (g) `attain_hump_increasing`,
   `attain_hump_decreasing`.
 * **Five zeros** (`attain_five_of_local_min`): if `φ` has a strict local minimum `w` in the mixed
-  set of a hump plus an increasing term, take `c` slightly above `c₀ = φ(w)`.  Points `p < w < q`
-  with `F_{c₀}(p) > F_{c₀}(w) > F_{c₀}(q)` keep these inequalities for `c` near `c₀`, because
-  `F_c(x) = F_{c₀}(x) + (e^c - e^{c₀}) s₂(x)`, and `F_c` rises at `w`.  This replaces the
-  continuity argument for the critical points `ν₁ → m₁`, `ν₄ → m₄` in the paper.
-* **Proposition 5(b), sufficiency** (`prop_five_b_sufficiency`, `five_of_three_zeros`): three
+  set of a hump plus an increasing term, take `c` slightly above `c_min = φ(w)`.  Points
+  `p < w < q` with `F_{c_min}(p) > F_{c_min}(w) > F_{c_min}(q)` keep these inequalities for `c`
+  near `c_min`, because `F_c(x) = F_{c_min}(x) + (e^c - e^{c_min}) s₂(x)`, and `F_c` rises at `w`
+  (as in the paper's proof of Proposition 5(b)).
+* **Proposition 5(b), sufficiency** (`five_of_three_zeros`, used in `prop_five_b`): three
   zeros of `N` in `(λ₁*, 1)` give a strict local minimum of `φ` at the middle zero.  The
   assumption `σ₂ > σ₁` is not needed: `N(λ₁*) < 0` and the three zeros force a positive leading
   coefficient.
@@ -135,7 +136,6 @@ theorem tendsto_F_one_atTop (c : ℝ) (h : β₁ < 0 ∨ β₂ < 0) :
   · exact tendsto_atTop_mono' _ (ev.mono fun x hx => (F_ge c hx.1 hx.2).2)
       ((tendsto_s_one_atTop α₂ h).const_mul_atTop (exp_pos c))
 
-
 /-! ## From the shape of `F_c` to zeros of `f` -/
 
 /-- `f` with `γ₁ = 1/L`, `γ₂ = e^c/L` is `(F_c - L)/L`. -/
@@ -233,15 +233,6 @@ theorem attain_one {c : ℝ} (h0 : Tendsto (F α₁ β₁ α₂ β₂ c) (𝓝[>
     (by simp) ?_ ?_
   · filter_upwards [(tendsto_order.1 h0).2 1 one_pos] with x hx; linarith
   · filter_upwards [h1.eventually_gt_atTop 1] with x hx; norm_num; linarith
-
-/-- **One zero**: `F_c` from `∞` to `0` (e.g. two decreasing terms). -/
-theorem attain_one' {c : ℝ} (h0 : Tendsto (F α₁ β₁ α₂ β₂ c) (𝓝[>] 0) atTop)
-    (h1 : Tendsto (F α₁ β₁ α₂ β₂ c) (𝓝[<] 1) (𝓝 0)) :
-    ∃ γ₁ γ₂ : ℝ, 0 < γ₁ ∧ 0 < γ₂ ∧ γ₂ = γ₁ * exp c ∧ ZerosGE (f α₁ β₁ α₂ β₂ γ₁ γ₂) 1 := by
-  refine attain_of_levels one_pos (m := 0) (fun _ => 1 / 2) (by simp) (by simp) (e := -1)
-    (by simp) ?_ ?_
-  · filter_upwards [h0.eventually_gt_atTop 1] with x hx; linarith
-  · filter_upwards [(tendsto_order.1 h1).2 1 one_pos] with x hx; norm_num; linarith
 
 /-- **Two zeros**: `F_c → ∞` at both ends (e.g. if one term is a valley). -/
 theorem attain_two_top {c : ℝ} (h0 : Tendsto (F α₁ β₁ α₂ β₂ c) (𝓝[>] 0) atTop)
@@ -413,13 +404,6 @@ theorem attain_both_increasing (hα₁ : 0 < α₁) (hβ₁ : β₁ < 0) (hα₂
     attain_one (tendsto_F_zero_nhds 0 hα₁ hα₂) (tendsto_F_one_atTop 0 (Or.inl hβ₁))
   exact ⟨γ₁, γ₂, h1, h2, h⟩
 
-/-- **Row (a)**: two decreasing terms, one zero. -/
-theorem attain_both_decreasing (hα₁ : α₁ < 0) (hβ₁ : 0 < β₁) (_hα₂ : α₂ < 0) (hβ₂ : 0 < β₂) :
-    ∃ γ₁ γ₂ : ℝ, 0 < γ₁ ∧ 0 < γ₂ ∧ ZerosGE (f α₁ β₁ α₂ β₂ γ₁ γ₂) 1 := by
-  obtain ⟨γ₁, γ₂, h1, h2, -, h⟩ :=
-    attain_one' (tendsto_F_zero_atTop 0 (Or.inl hα₁)) (tendsto_F_one_nhds 0 hβ₁ hβ₂)
-  exact ⟨γ₁, γ₂, h1, h2, h⟩
-
 /-- **Rows (b), (c), (d)**: if `F_c → ∞` at both ends, e.g. if term 1 is a valley, or a
 decreasing plus an increasing term, then two zeros, for every ratio `γ₂/γ₁`. -/
 theorem attain_two_of_unbounded (h0 : α₁ < 0 ∨ α₂ < 0) (h1 : β₁ < 0 ∨ β₂ < 0) (c : ℝ) :
@@ -521,7 +505,6 @@ theorem attain_two_humps_four (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁) (hα₂ 
     (crit_neg_of_lt _ h0 h1 hl₁ hl₂ (by linarith))
     ((crit_pos_iff _ hz0 hz1 (hv z hz).1 (hv z hz).2).mpr (by linarith))
   exact ⟨γ₁, γ₂, g1, g2, h⟩
-
 
 /-! ## Five zeros: Proposition 5(b), sufficiency -/
 
@@ -658,16 +641,6 @@ theorem five_of_three_zeros (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁) (hα₂ : 
   · exact anti ⟨hx1.le, h.le⟩ ⟨h12.le, le_rfl⟩ h
   · exact mono ⟨le_rfl, h23.le⟩ ⟨h.le, hx3.le⟩ h
 
-/-- **Proposition 5(b), sufficiency.** For a hump plus an increasing term with `σ₂ > σ₁`, if `N`
-has three distinct zeros `w₁ < w₂ < w₃` in `(λ₁*, 1)`, there are coefficients with five zeros.
-The assumption `σ₂ > σ₁` is not needed (`five_of_three_zeros`): three such zeros force it. -/
-theorem prop_five_b_sufficiency (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁) (hα₂ : 0 < α₂) (hβ₂ : β₂ < 0)
-    (_hσ : α₁ + β₁ < α₂ + β₂) {w₁ w₂ w₃ : ℝ} (h0 : α₁ / (α₁ + β₁) < w₁) (h12 : w₁ < w₂)
-    (h23 : w₂ < w₃) (h3 : w₃ < 1) (z₁ : N α₁ β₁ α₂ β₂ w₁ = 0) (z₂ : N α₁ β₁ α₂ β₂ w₂ = 0)
-    (z₃ : N α₁ β₁ α₂ β₂ w₃ = 0) :
-    ∃ γ₁ γ₂ : ℝ, 0 < γ₁ ∧ 0 < γ₂ ∧ ZerosGE (f α₁ β₁ α₂ β₂ γ₁ γ₂) 5 :=
-  five_of_three_zeros hα₁ hβ₁ hα₂ hβ₂ h0 h12 h23 h3 z₁ z₂ z₃
-
 /-! ## Theorem A in the rows with `1 + k + r` fixed by the signs -/
 
 /-- `Z(f) ≥ n` as a statement about the zero set. -/
@@ -722,9 +695,28 @@ theorem max_hump_decreasing_three (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁) (hα
   ⟨attain_hump_decreasing hα₁ hβ₁ hα₂ hβ₂, fun _ _ h1 h2 =>
     zerosLE_hump_decreasing_three hα₁ hβ₁ hα₂ hβ₂ h1 h2 hσ⟩
 
+/-- **Theorem A, row (d) with `δ ≥ 0`**: a decreasing plus an increasing term, `max Z(f) = 2`. -/
+theorem max_decreasing_increasing (hα₁ : α₁ < 0) (hβ₁ : 0 < β₁) (hα₂ : 0 < α₂)
+    (hβ₂ : β₂ < 0) (hδ : 0 ≤ α₁ * β₂ - α₂ * β₁) :
+    (∃ γ₁ γ₂ : ℝ, 0 < γ₁ ∧ 0 < γ₂ ∧ ZerosGE (f α₁ β₁ α₂ β₂ γ₁ γ₂) 2) ∧
+      ∀ γ₁ γ₂ : ℝ, 0 < γ₁ → 0 < γ₂ → ZerosLE (f α₁ β₁ α₂ β₂ γ₁ γ₂) 2 := by
+  obtain ⟨γ₁, γ₂, h1, h2, -, h⟩ := attain_two_of_unbounded (α₂ := α₂) (β₁ := β₁)
+    (Or.inl hα₁) (Or.inr hβ₂) 0
+  exact ⟨⟨γ₁, γ₂, h1, h2, h⟩, fun _ _ h1 h2 =>
+    zerosLE_decreasing_increasing hα₁ hβ₁ hα₂ hβ₂ h1 h2 hδ⟩
+
+/-- **Theorem A, row (c)**: a valley plus an increasing term, `max Z(f) = 2`. -/
+theorem max_valley_increasing (hα₁ : α₁ < 0) (hβ₁ : β₁ < 0) (hα₂ : 0 < α₂) (hβ₂ : β₂ < 0) :
+    (∃ γ₁ γ₂ : ℝ, 0 < γ₁ ∧ 0 < γ₂ ∧ ZerosGE (f α₁ β₁ α₂ β₂ γ₁ γ₂) 2) ∧
+      ∀ γ₁ γ₂ : ℝ, 0 < γ₁ → 0 < γ₂ → ZerosLE (f α₁ β₁ α₂ β₂ γ₁ γ₂) 2 := by
+  obtain ⟨γ₁, γ₂, h1, h2, -, h⟩ := attain_two_of_unbounded (α₂ := α₂) (β₂ := β₂)
+    (Or.inl hα₁) (Or.inl hβ₁) 0
+  exact ⟨⟨γ₁, γ₂, h1, h2, h⟩, fun _ _ h1 h2 =>
+    zerosLE_valley_increasing hα₁ hβ₁ hα₂ hβ₂ h1 h2⟩
+
 /-- **Proposition 5(b)**: for a hump plus an increasing term, there are coefficients with
-exactly five zeros if and only if `N` has three distinct zeros in `(λ₁*, 1)`. (The paper's
-former hypothesis `σ₂ > σ₁` is not needed: both sides imply it.) -/
+exactly five zeros if and only if `N` has three distinct zeros in `(λ₁*, 1)`. (No hypothesis
+`σ₂ > σ₁` is needed: both sides imply it.) -/
 theorem prop_five_b (hα₁ : 0 < α₁) (hβ₁ : 0 < β₁) (hα₂ : 0 < α₂) (hβ₂ : β₂ < 0) :
     (∃ γ₁ γ₂ : ℝ, 0 < γ₁ ∧ 0 < γ₂ ∧
       {x : ℝ | 0 < x ∧ x < 1 ∧ f α₁ β₁ α₂ β₂ γ₁ γ₂ x = 0}.encard = 5) ↔

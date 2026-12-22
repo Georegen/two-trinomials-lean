@@ -13,7 +13,7 @@ For a hump `(α₁, β₁)` with `β₁ < 1` there is an increasing term `(α₂
 Proposition 5(a) and 5(b): a hump plus a suitable increasing term has five solutions for suitable
 coefficients if and only if `β₁ < 1` (`exists_five_iff`).
 
-**Idea of the proof** (simpler than the limit argument in the paper).  For `β₂ = 0` the cubic
+**Idea of the proof** (as in the paper).  For `β₂ = 0` the cubic
 factors: `ℓ₂ = α₂ (1-λ)`, `δ = -α₂ β₁`, and
 `N = α₂ (1-λ) g(λ)`, `g = ℓ₁² - α₂ (1-λ) ℓ₁ - β₁ λ`.
 On `(λ₁*, 1)` we have `ℓ₁ < 0`, so the middle term of `g` is positive and large for large `α₂`:
